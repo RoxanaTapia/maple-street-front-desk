@@ -10,6 +10,8 @@ Installing means a developer sets it up for you once. That is not the office's j
 2. Share access to that account with the installer. You agree how on one live 30-minute walkthrough call (not a recorded video), and the installer confirms it to you in writing afterwards, so you do not have to remember it.
 3. Open the chat and ask a question. A reply comes back.
 
+The public chat allows 200 messages a day, and 20 from one visitor. The count is kept in memory for the Berlin day. The installer changes those caps with `CHAT_DAILY_LIMIT` and `CHAT_VISITOR_DAILY_LIMIT`.
+
 🛠️ Installer: your steps are in the [developer guide](developer-guide.md#-first-install).
 
 ## ✅ Trusting it
