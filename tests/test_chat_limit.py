@@ -310,8 +310,13 @@ class ChatLimitChecks(unittest.TestCase):
         example = (ROOT / ".env.example").read_text(encoding="utf-8")
         behaviour = (ROOT / "docs" / "behaviour.md").read_text(encoding="utf-8")
         how = (ROOT / "docs" / "how-it-works.md").read_text(encoding="utf-8")
+        guide = (ROOT / "docs" / "setup-guide.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "Daily limits for the public chat are in the [setup guide](docs/setup-guide.md).",
+            readme,
+        )
         for text, name in (
-            (readme, "README.md"),
+            (guide, "docs/setup-guide.md"),
             (example, ".env.example"),
             (how, "docs/how-it-works.md"),
         ):

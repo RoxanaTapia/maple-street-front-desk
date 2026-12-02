@@ -86,6 +86,6 @@ It prints `Demo chat at http://127.0.0.1:8080`. Open that address. The pages sta
 
 Set `ANTHROPIC_API_KEY` when you want hosted AI. The settings are listed in [.env.example](.env.example). If port 8080 is already in use, set `DEMO_PORT` to another port.
 
-The public chat allows 200 messages a day to reach hosted AI, and 20 from one visitor. The day runs from midnight to midnight in Berlin. The count is kept in memory, so a restart starts it again. `CHAT_DAILY_LIMIT` and `CHAT_VISITOR_DAILY_LIMIT` change those caps. At either cap, the visitor is asked to come back tomorrow or book a call on roxanatapia.dev, and hosted AI is not called. An urgent message still gets the fixed reply.
+Daily limits for the public chat are in the [setup guide](docs/setup-guide.md).
 
 [How it works](docs/how-it-works.md) · [Setup guide](docs/setup-guide.md) · [Versions](docs/developer-guide.md#versions-it-was-tested-on) · [License](LICENSE)
