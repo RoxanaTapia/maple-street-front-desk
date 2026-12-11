@@ -146,6 +146,24 @@ class DemoKitCopyChecks(unittest.TestCase):
         )
         self.assertEqual(summed.returncode, 0, summed.stderr or summed.stdout)
 
+    def test_nothing_saved_stays_light(self):
+        """Nothing saved stays light. A saved auto still follows the device."""
+        init = (KIT / "theme-init.js").read_text(encoding="utf-8")
+        menu = (KIT / "theme.js").read_text(encoding="utf-8")
+
+        self.assertIn("Default is light", init)
+        self.assertIn('? stored : "light"', init)
+        self.assertNotIn('? stored : "auto"', init)
+        self.assertIn("(prefers-color-scheme: dark)", init)
+        self.assertIn('fromCookie === "auto"', init)
+        self.assertIn('var COOKIE = "rt_theme"', init)
+        self.assertIn('var STORAGE = "theme"', init)
+        self.assertIn('return "light";', menu)
+        self.assertNotIn('return "auto";', menu)
+        self.assertIn('var COOKIE = "rt_theme"', menu)
+        self.assertIn('var STORAGE = "theme"', menu)
+        self.assertIn("localStorage.setItem(STORAGE, picked)", menu)
+
 
 if __name__ == "__main__":
     unittest.main()
