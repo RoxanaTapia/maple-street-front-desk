@@ -15,7 +15,7 @@ Shared look for the portfolio demos. Copy this folder into a demo repo. Do not l
 | `ops-heartbeat.js` | Operator session ping. Optional. Quiet unless the operator flag is set |
 | `preview.html` | Header, buttons, card, and chips in either theme |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Same mark as the home page |
-| `fonts/` | Plus Jakarta Sans and Bricolage Grotesque, with the OFL text |
+| `fonts/` | Plus Jakarta Sans, with the OFL text |
 
 Font URLs in the CSS are relative to `demo-kit.css`, so they keep working wherever you put the folder.
 
@@ -38,7 +38,7 @@ Paths below are for a page that is not inside this folder. `preview.html` uses b
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f4f9" />
+    <meta name="theme-color" content="#FDF8F7" />
     <link rel="icon" href="/demo-kit/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/demo-kit/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/demo-kit/apple-touch-icon.png" />
@@ -107,7 +107,7 @@ For an operator session, add the flag on the root element: `<html lang="en" data
 
 ## Theme
 
-`theme-init.js` reads the `rt_theme` cookie first, then `localStorage` key `theme`. Nothing saved stays light, including on a dark device. A saved `auto` follows `prefers-color-scheme`. It sets `data-theme` and `theme-color` before first paint (`#f8f4f9` light, `#14061f` dark).
+`theme-init.js` reads the `rt_theme` cookie first, then `localStorage` key `theme`. With no saved choice it sets light before first paint, even when the device prefers dark. A saved Auto choice follows `prefers-color-scheme`. It sets `data-theme` and `theme-color` before first paint (`#FDF8F7` light, `#0E1A24` dark).
 
 `theme.js` is the same menu as the home page: one icon, then Auto, Light, and Dark. A choice is written back to the cookie and to `localStorage`. On `roxanatapia.dev` and its subdomains the cookie uses `Domain=.roxanatapia.dev` so those hosts can share it. Other hosts keep a host-only cookie.
 
