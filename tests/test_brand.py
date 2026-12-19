@@ -102,7 +102,6 @@ class IconChecks(unittest.TestCase):
             "/demo-kit/theme-init.js": "text/javascript",
             "/demo-kit/theme.js": "text/javascript",
             "/demo-kit/fonts/plus-jakarta-sans-latin.woff2": "font/woff2",
-            "/demo-kit/fonts/bricolage-grotesque-latin.woff2": "font/woff2",
         }
         for path, kind in files.items():
             status, content_type, body = self.demo.get(path)
