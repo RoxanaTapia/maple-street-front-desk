@@ -298,7 +298,7 @@ main {
 }
 
 .dk-wordmark-dev {
-  color: var(--color-accent);
+  color: var(--color-eyebrow);
 }
 
 :root[data-theme="dark"] .dk-wordmark-dev {
