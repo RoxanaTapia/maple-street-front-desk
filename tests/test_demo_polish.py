@@ -101,6 +101,39 @@ class DemoPolishChecks(unittest.TestCase):
         self.assertIn("ohne Anbieterbindung.", self.script)
         self.assertIn("applyLang", self.script)
         self.assertIn('localStorage.setItem("rt_lang"', self.script)
+        self.assertIn("min-width: 44px", self.style)
+        self.assertIn(
+            "This portfolio demo is built by Roxana Tapia for Maple Street Plumbing, "
+            "a fictional business created for this walkthrough.",
+            self.page,
+        )
+        self.assertNotIn("Roxana Tapia's shell", self.page)
+        self.assertNotIn("Roxana Tapia's shell", self.script)
+        self.assertNotIn(
+            "Maple Street Plumbing is a fictional business made for this demo.",
+            self.page,
+        )
+        self.assertIn(
+            "Diese Portfolio-Demo wurde von Roxana Tapia für Maple Street Plumbing erstellt, "
+            "ein fiktives Unternehmen für diesen Rundgang.",
+            self.script,
+        )
+        self.assertIn("Notfall-Regel · ohne KI", self.script)
+        self.assertIn("Antwort in ", self.script)
+        self.assertIn("Antwort unter 0,1 s", self.script)
+        self.assertIn('seconds.toFixed(1).replace(".", ",") + " s"', self.script)
+        self.assertIn("refreshReplyMeta", self.script)
+        self.assertIn("Der Live-Chat antwortet auf Englisch.", self.script)
+        self.assertIn('id="en-replies-note"', self.page)
+        self.assertIn(':root[data-theme="dark"] .dk-chips button', self.style)
+        self.assertIn(':root[data-theme="dark"] .case-chips button', self.style)
+        self.assertIn("border: 1px solid rgba(251, 245, 242, 0.22)", self.style)
+        self.assertIn(
+            ':root[data-theme="dark"] .case-chips button:hover:not(:disabled)',
+            self.style,
+        )
+        self.assertIn("rgba(251, 245, 242, 0.08)", self.style)
+        self.assertNotIn("#F48F84", self.style)
 
     def test_urgent_and_off_topic_replies_use_their_own_cards(self):
         """An urgent reply and an off-topic reply each get their own card."""
