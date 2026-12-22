@@ -358,10 +358,18 @@
   border-color: rgba(251, 245, 242, 0.22);
 }
 
+:root[data-theme="dark"] .case-chips li {
+  border: 0;
+}
+
 :root[data-theme="dark"] .dk-chips button,
 :root[data-theme="dark"] .case-chips button {
   color: var(--color-text);
-  border-color: rgba(251, 245, 242, 0.22);
+  border: 1px solid rgba(251, 245, 242, 0.22);
+}
+
+:root[data-theme="dark"] .case-chips button:hover:not(:disabled) {
+  background: rgba(251, 245, 242, 0.08);
 }
 
 .reply-block {

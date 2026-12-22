@@ -120,13 +120,19 @@ class DemoPolishChecks(unittest.TestCase):
         )
         self.assertIn("Notfall-Regel · ohne KI", self.script)
         self.assertIn("Antwort in ", self.script)
-        self.assertIn("Antwort unter 0.1s", self.script)
+        self.assertIn("Antwort unter 0,1 s", self.script)
+        self.assertIn('seconds.toFixed(1).replace(".", ",") + " s"', self.script)
         self.assertIn("refreshReplyMeta", self.script)
         self.assertIn("Der Live-Chat antwortet auf Englisch.", self.script)
         self.assertIn('id="en-replies-note"', self.page)
         self.assertIn(':root[data-theme="dark"] .dk-chips button', self.style)
         self.assertIn(':root[data-theme="dark"] .case-chips button', self.style)
-        self.assertIn("rgba(251, 245, 242, 0.22)", self.style)
+        self.assertIn("border: 1px solid rgba(251, 245, 242, 0.22)", self.style)
+        self.assertIn(
+            ':root[data-theme="dark"] .case-chips button:hover:not(:disabled)',
+            self.style,
+        )
+        self.assertIn("rgba(251, 245, 242, 0.08)", self.style)
         self.assertNotIn("#F48F84", self.style)
 
     def test_urgent_and_off_topic_replies_use_their_own_cards(self):

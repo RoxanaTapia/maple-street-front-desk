@@ -116,7 +116,7 @@
       enReplies: "Der Live-Chat antwortet auf Englisch.",
       urgentRule: "Notfall-Regel · ohne KI",
       answeredIn: "Antwort in ",
-      answeredUnder: "Antwort unter 0.1s",
+      answeredUnder: "Antwort unter 0,1 s",
       urgentPill: "Dringend",
       offTopicPill: "Anderes Thema",
       callNow: "030 0000 0000 anrufen",
@@ -224,6 +224,9 @@
     }
     if (seconds < 0.05) {
       return t("answeredUnder");
+    }
+    if (lang === "de") {
+      return t("answeredIn") + seconds.toFixed(1).replace(".", ",") + " s";
     }
     return t("answeredIn") + seconds.toFixed(1) + "s";
   }
