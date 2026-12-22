@@ -108,6 +108,7 @@ class ProjectChecks(unittest.TestCase):
             "tests/test_calm_screen.py:CalmScreenChecks",
             "tests/test_chat_limit.py:ChatLimitChecks",
             "tests/test_brand.py:IconChecks",
+            "tests/test_demo_polish.py:DemoPolishChecks",
             "tests/test_brand.py:DemoKitCopyChecks",
         ):
             self.assertIn(command, workflow)

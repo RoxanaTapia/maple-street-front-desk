@@ -74,6 +74,8 @@ class CalmScreenChecks(unittest.TestCase):
         self.assertLess(greeting, help_line)
         self.assertLess(help_line, chips)
         self.assertLess(chips, composer)
+        self.assertIn('id="reset-demo"', self.page)
+        self.assertIn("Try another scenario", self.page)
         self.assertIn(DISCLAIMER, self.page)
         self.assertNotIn('class="scene"', self.page)
         self.assertNotIn("Water everywhere, pipe burst!", self.page)
@@ -83,19 +85,31 @@ class CalmScreenChecks(unittest.TestCase):
         self.assertIn("justify-content: center", self.style)
 
     def test_the_greeting_leaves_when_a_conversation_starts(self):
-        """The greeting and chips leave when a conversation starts."""
+        """The greeting leaves when a conversation starts, and the chips stay."""
         send = self.script.split("function send", 1)[1]
+        clear = self.script.split("function clearEmpty", 1)[1].split("function resetDemo", 1)[0]
         self.assertIn('getElementById("empty")', self.script)
         self.assertLess(send.index("clearEmpty"), send.index("addCustomer"))
-        self.assertIn("removeChild", self.script.split("function clearEmpty", 1)[1])
+        self.assertIn("empty.hidden = true", clear)
+        self.assertNotIn("removeChild(empty)", clear)
+        self.assertIn('id="chips"', self.page)
+        self.assertIn("Try another scenario", self.page)
+        self.assertIn("Reset demo", self.page)
 
     def test_the_footer_matches_the_demo_kit_slot(self):
-        """The footer is the shared line, and How it's built opens the case notes."""
+        """The footer is the shared social line, and How it's built opens the case notes."""
         composer = self.page.index('id="composer"')
         footer_at = self.page.index('<footer class="dk-footer">')
         self.assertLess(composer, footer_at)
         footer = self.page.split('<footer class="dk-footer">', 1)[1].split("</footer>", 1)[0]
-        self.assertIn('class="dk-footer-slot"', footer)
+        self.assertIn("Find me on", footer)
+        self.assertIn("github.com/RoxanaTapia", footer)
+        self.assertIn("linkedin.com/in/roxana-tapia", footer)
+        self.assertIn("mailto:roxana@roxanatapia.dev", footer)
+        self.assertIn(
+            "Senior AI Engineer · AI engineering for documents · Ex-Zalando · M.Sc. TU Berlin",
+            footer,
+        )
         self.assertNotIn("Tested with automated tests.", self.page)
         self.assertNotIn('class="tested"', self.page)
         self.assertNotIn(".tested", self.style)
@@ -103,33 +117,24 @@ class CalmScreenChecks(unittest.TestCase):
         self.assertNotIn("Exit demo", self.page)
         self.assertNotIn("Log out", self.page)
         self.assertNotIn('id="demo-exit"', self.page)
-        back_link = 'class="dk-back" href="https://roxanatapia.dev/">Back to portfolio</a>'
+        back_link = 'class="btn btn-primary dk-exit" href="https://roxanatapia.dev/"'
         back = self.page.index(back_link)
         self.assertLess(back, self.page.index('class="dk-note"'))
-        self.assertNotIn("target=", self.page.split('class="dk-back"', 1)[1].split("</a>", 1)[0])
-        built = footer.index('href="https://roxanatapia.dev/">Built by Roxana Tapia</a>')
-        case = footer.index(f'href="{FOOTER_LINK}">How it\'s built</a>')
-        book = footer.index(
-            'href="__BOOKING_URL__" target="_blank" rel="noopener noreferrer">Book a call</a>'
-        )
-        self.assertLess(built, case)
-        self.assertLess(case, book)
-        self.assertEqual(footer.count("·"), 2)
-        self.assertNotIn('target="_blank"', footer[:case])
+        exit_tag = self.page.split('class="btn btn-primary dk-exit"', 1)[1].split("</a>", 1)[0]
+        self.assertNotIn("target=", exit_tag)
+        self.assertIn(f'href="{FOOTER_LINK}"', self.page)
+        self.assertIn("How it's built", self.page)
         url = demo_chat.booking_page()
         self.assertTrue(url.startswith("https://calendar.google.com/calendar/appointments/"))
         served = demo_chat.chat_page()
         self.assertIn(
-            f'href="{url}" target="_blank" rel="noopener noreferrer">Book a call</a>',
+            f'href="{url}" target="_blank" rel="noopener noreferrer"'
+            ' data-i18n="bookCall">Book a call</a>',
             served,
         )
         self.assertNotIn("__BOOKING_URL__", served)
         self.assertIsNone(re.search(r"\bchecks\b", self.page, re.IGNORECASE))
-        self.assertIn(".dk-footer-slot a {\n  color: var(--color-muted);\n", self.style)
         self.assertNotIn("Tested with automated tests.", served)
-        back_css = self.style.split(".dk-back", 1)[1].split("}", 1)[0]
-        self.assertIn("color: var(--color-muted)", back_css)
-        self.assertIn(':root[data-theme="dark"] .dk-back', self.style)
 
     def test_the_chat_page_has_no_em_dash(self):
         """The chat page has no em dash."""
@@ -138,11 +143,12 @@ class CalmScreenChecks(unittest.TestCase):
             self.assertNotIn("–", text)
         self.assertIsNone(re.search(r"\bsmall\b", self.page, re.IGNORECASE))
         self.assertIn("fictional", self.page)
-        self.assertIn('<label class="visually-hidden" for="message">Message</label>', self.page)
+        self.assertIn('for="message"', self.page)
+        self.assertIn(">Message</label>", self.page)
         self.assertIn('aria-describedby="message-hint"', self.page)
         self.assertIn("Press Enter to send. Shift+Enter adds a new line.", self.page)
         self.assertIn("@media (min-width: 800px)", self.style)
-        self.assertIn(".composer:focus-within .hint", self.style)
+        self.assertIn(".hint {", self.style)
 
 
 if __name__ == "__main__":
