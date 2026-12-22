@@ -14,7 +14,7 @@
 
 .lang-switch button {
   appearance: none;
-  min-width: 2.4rem;
+  min-width: 44px;
   min-height: 32px;
   padding: 0 8px;
   border: 0;
@@ -173,8 +173,15 @@
 .hint,
 .elapsed,
 .behind,
-.scenario-label {
+.scenario-label,
+.en-replies-note {
   color: var(--color-muted);
+}
+
+.en-replies-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 .case-link {
@@ -343,6 +350,18 @@
 .source-chips button:disabled {
   opacity: 0.7;
   cursor: default;
+}
+
+:root[data-theme="dark"] .dk-chips li,
+:root[data-theme="dark"] .case-chips li {
+  color: var(--color-text);
+  border-color: rgba(251, 245, 242, 0.22);
+}
+
+:root[data-theme="dark"] .dk-chips button,
+:root[data-theme="dark"] .case-chips button {
+  color: var(--color-text);
+  border-color: rgba(251, 245, 242, 0.22);
 }
 
 .reply-block {
@@ -727,6 +746,7 @@ textarea:disabled,
   }
 
   .lang-switch button {
+    min-width: 44px;
     min-height: 44px;
     font-size: 0.875rem;
   }

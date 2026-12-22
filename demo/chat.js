@@ -24,8 +24,8 @@
       heroAlt: "A quiet desk with a plant, a clipboard, a phone showing a chat, and a mug, with a city skyline behind.",
       subtitle: "AI Front Desk · Fictional demo business",
       hero: "Customer questions answered, even after hours.",
-      shell: "This portfolio demo is Roxana Tapia's shell. Maple Street Plumbing is the fictional business inside it.",
-      intro: "Maple Street Plumbing is a fictional business made for this demo. The front desk answers only from its pages and price list, and sends urgent cases straight to a call.",
+      shell: "This portfolio demo is built by Roxana Tapia for Maple Street Plumbing, a fictional business created for this walkthrough.",
+      intro: "The front desk answers only from its pages and price list, and sends urgent cases straight to a call.",
       problemLabel: "The problem",
       problem: "After hours, a customer still asks about hours, a price, or a leak. A guessed answer is worse than a clear request to call.",
       doesLabel: "What the app does",
@@ -57,6 +57,10 @@
       findMe: "Find me on",
       roleTitle: "Senior AI Engineer · AI engineering for documents · Ex-Zalando · M.Sc. TU Berlin",
       checking: "Checking Maple Street's pages...",
+      enReplies: "",
+      urgentRule: "Urgent rule · no AI needed",
+      answeredIn: "Answered in ",
+      answeredUnder: "Answered in under 0.1s",
       urgentPill: "Urgent",
       offTopicPill: "Off topic",
       callNow: "Call 030 0000 0000",
@@ -76,8 +80,8 @@
       heroAlt: "Ein ruhiger Schreibtisch mit Pflanze, Klemmbrett, einem Telefon mit Chat und einer Tasse vor einer Stadtsilhouette.",
       subtitle: "KI-Empfang · Fiktives Demo-Unternehmen",
       hero: "Kundenfragen beantwortet, auch nach Feierabend.",
-      shell: "Diese Portfolio-Demo ist der Rahmen von Roxana Tapia. Maple Street Plumbing ist das fiktive Unternehmen darin.",
-      intro: "Maple Street Plumbing ist ein fiktives Unternehmen für diese Demo. Der Empfang antwortet nur aus dessen Seiten und Preisliste und leitet dringende Fälle direkt an einen Anruf weiter.",
+      shell: "Diese Portfolio-Demo wurde von Roxana Tapia für Maple Street Plumbing erstellt, ein fiktives Unternehmen für diesen Rundgang.",
+      intro: "Der Empfang antwortet nur aus dessen Seiten und Preisliste und leitet dringende Fälle direkt an einen Anruf weiter.",
       problemLabel: "Das Problem",
       problem: "Nach Feierabend fragt ein Kunde weiter nach Zeiten, einem Preis oder einem Leck. Eine geratene Antwort ist schlechter als die klare Bitte anzurufen.",
       doesLabel: "Was die App macht",
@@ -109,6 +113,10 @@
       findMe: "Finden Sie mich auf",
       roleTitle: "Senior AI Engineer · KI-Lösungen für Dokumente · Ex-Zalando · M.Sc. TU Berlin",
       checking: "Maple Streets Seiten werden geprüft...",
+      enReplies: "Der Live-Chat antwortet auf Englisch.",
+      urgentRule: "Notfall-Regel · ohne KI",
+      answeredIn: "Antwort in ",
+      answeredUnder: "Antwort unter 0.1s",
       urgentPill: "Dringend",
       offTopicPill: "Anderes Thema",
       callNow: "030 0000 0000 anrufen",
@@ -148,6 +156,11 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (el) {
       el.setAttribute("aria-pressed", el.getAttribute("data-set-lang") === lang ? "true" : "false");
     });
+    var note = document.getElementById("en-replies-note");
+    if (note) {
+      note.hidden = lang !== "de";
+    }
+    refreshReplyMeta();
     growBox();
   }
 
@@ -210,9 +223,46 @@
       seconds = 0;
     }
     if (seconds < 0.05) {
-      return "Answered in under 0.1s";
+      return t("answeredUnder");
     }
-    return "Answered in " + seconds.toFixed(1) + "s";
+    return t("answeredIn") + seconds.toFixed(1) + "s";
+  }
+
+  function shownTag(raw) {
+    if (raw === "Urgent rule · no AI needed") {
+      return t("urgentRule");
+    }
+    return raw;
+  }
+
+  function refreshReplyMeta() {
+    Array.prototype.forEach.call(document.querySelectorAll(".reply-block.is-urgent .status-pill"), function (el) {
+      el.textContent = t("urgentPill");
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".reply-block.is-offtopic .status-pill"),
+      function (el) {
+        el.textContent = t("offTopicPill");
+      }
+    );
+    Array.prototype.forEach.call(document.querySelectorAll(".reply-block .call-cta"), function (el) {
+      el.textContent = t("callNow");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".reply-block .behind summary"), function (el) {
+      el.textContent = t("behind");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".reply-block .tag"), function (el) {
+      var raw = el.getAttribute("data-tag");
+      if (raw) {
+        el.textContent = shownTag(raw);
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".reply-block .elapsed"), function (el) {
+      var raw = el.getAttribute("data-ms");
+      if (raw != null && raw !== "") {
+        el.textContent = answeredIn(Number(raw));
+      }
+    });
   }
 
   function scrollThread() {
@@ -347,11 +397,13 @@
     if (data.tag) {
       var tag = document.createElement("p");
       tag.className = "tag";
-      tag.textContent = data.tag;
+      tag.setAttribute("data-tag", data.tag);
+      tag.textContent = shownTag(data.tag);
       block.appendChild(tag);
     }
     var elapsed = document.createElement("p");
     elapsed.className = "elapsed";
+    elapsed.setAttribute("data-ms", String(ms));
     elapsed.textContent = answeredIn(ms);
     block.appendChild(elapsed);
     (data.sources || []).forEach(function (source) {
