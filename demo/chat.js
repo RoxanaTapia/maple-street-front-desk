@@ -107,7 +107,7 @@
       send: "Senden",
       enterHint: "Enter sendet. Umschalt+Enter fügt eine neue Zeile ein.",
       findMe: "Finden Sie mich auf",
-      roleTitle: "Senior AI Engineer · KI-Engineering für Dokumente · Ex-Zalando · M.Sc. TU Berlin",
+      roleTitle: "Senior AI Engineer · KI-Lösungen für Dokumente · Ex-Zalando · M.Sc. TU Berlin",
       checking: "Maple Streets Seiten werden geprüft...",
       urgentPill: "Dringend",
       offTopicPill: "Anderes Thema",
@@ -221,7 +221,7 @@
 
   function growBox() {
     box.style.height = "auto";
-    var max = 22 + 4 * 22;
+    var max = 120;
     box.style.height = Math.min(box.scrollHeight, max) + "px";
   }
 

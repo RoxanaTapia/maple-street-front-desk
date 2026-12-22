@@ -126,7 +126,7 @@ class DemoKitCopyChecks(unittest.TestCase):
         self.assertTrue((KIT / "check-hash.sh").is_file())
         self.assertEqual((KIT / "VERSION").read_text(encoding="utf-8").strip(), "3")
         pin = (ROOT / "vendor" / "DEMO-KIT.txt").read_text(encoding="utf-8")
-        self.assertIn("a988627409084a93b7ad9dbd49be4c7d8d13b3e1", pin)
+        self.assertIn("5175e9e6adc91c286cc8bd9915550f8dfbbb998f", pin)
         self.assertIn("Version: 3", pin)
         self.assertFalse((KIT / "mark.png").exists())
         done = subprocess.run(

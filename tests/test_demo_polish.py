@@ -106,10 +106,17 @@ class DemoPolishChecks(unittest.TestCase):
         """An urgent reply and an off-topic reply each get their own card."""
         self.assertIn("is-urgent", self.script)
         self.assertIn("is-offtopic", self.script)
-        self.assertIn("--color-tint", self.style)
-        self.assertIn("--color-accent-decor", self.style)
-        self.assertIn("--color-neutral-bg", self.style)
+        self.assertIn("--color-danger-bg", self.style)
+        self.assertIn("--color-danger", self.style)
+        self.assertIn("--color-warning-bg", self.style)
+        self.assertIn("--color-warning", self.style)
         self.assertIn("status-pill", self.style)
+        self.assertIn(".phone.is-live .case-chips button {\n  min-height: 44px;", self.style)
+        self.assertIn("var max = 120;", self.script)
+        self.assertIn(
+            "Senior AI Engineer · KI-Lösungen für Dokumente · Ex-Zalando · M.Sc. TU Berlin",
+            self.script,
+        )
         self.assertIn("call-cta", self.style)
         self.assertIn("This sounds urgent.", self.script)
         off_topic = "I can help with Maple Street Plumbing. What do you need help with?"

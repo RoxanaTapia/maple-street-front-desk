@@ -1,4 +1,4 @@
 The chat page copies the shared demo kit.
 
-Source commit: a988627409084a93b7ad9dbd49be4c7d8d13b3e1
+Source commit: 5175e9e6adc91c286cc8bd9915550f8dfbbb998f
 Version: 3
