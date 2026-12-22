@@ -5,7 +5,7 @@ the answer, and the price check. The page adds no rules of its own.
 The sample site starts with this server, so one command is enough.
 The page uses the shared demo kit in vendor/demo-kit for the header,
 the theme menu, and the fonts. It also serves favicon.svg,
-favicon-32.png, apple-touch-icon.png, and favicon.ico.
+favicon-32.png, apple-touch-icon.png, favicon.ico, and the tour story image.
 
 The Claude key is read later, from the server's own settings, and is
 never sent to the browser. DEMO_HOST and DEMO_PORT choose where the
@@ -60,6 +60,7 @@ _PAGES = {
     "/index.html": "index.html",
     "/style.css": "style.css",
     "/chat.js": "chat.js",
+    "/maple-tour-story.jpg": "maple-tour-story.jpg",
 }
 _DOCS = {
     "/docs/test-results.md": ROOT / "docs" / "test-results.md",
@@ -106,6 +107,8 @@ _TYPES = {
     ".js": "text/javascript; charset=utf-8",
     ".svg": "image/svg+xml",
     ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
     ".ico": "image/x-icon",
     ".woff2": "font/woff2",
     ".txt": "text/plain; charset=utf-8",
@@ -173,8 +176,8 @@ def _inside(path, root):
 def static_file(url_path):
     """Return a file this server may send, or None.
 
-    The chat page, the shared kit, and the four icons are included.
-    A path that leaves those folders is not.
+    The chat page, the tour story image, the shared kit, and the four icons
+    are included. A path that leaves those folders is not.
     """
     if not url_path.startswith("/") or "\\" in url_path or "\x00" in url_path:
         return None

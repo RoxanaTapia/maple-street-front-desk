@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FDF8F7">
-  <title>Maple Street front desk</title>
+  <title>Maple Street Front Desk</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#message">Skip to the message</a>
+  <a class="skip-link" href="#message" data-i18n="skip">Skip to the message</a>
   <header class="dk-header">
     <div class="dk-bar">
       <div class="dk-brand">
@@ -24,9 +24,13 @@
           <span class="dk-wordmark-name">RoxanaTapia<span class="dk-wordmark-dev">.dev</span></span>
         </a>
         <span class="dk-divider" aria-hidden="true"></span>
-        <h1 class="dk-product">Maple Street front desk</h1>
+        <span class="dk-product">Maple Street Front Desk</span>
       </div>
       <div class="dk-tools">
+        <div class="lang-switch" role="group" data-i18n-aria="langLabel" aria-label="Language">
+          <button type="button" data-set-lang="de" lang="de" aria-pressed="false">DE</button>
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+        </div>
         <div class="theme-menu">
           <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="Auto">
             <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 15.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -37,59 +41,127 @@
             <button type="button" class="theme-option" role="menuitemradio" data-set-theme="auto" aria-checked="true">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 15.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
               <span class="theme-option-copy">
-                <span>Auto</span>
-                <span class="theme-hint">Same as this device</span>
+                <span data-i18n="themeAuto">Auto</span>
+                <span class="theme-hint" data-i18n="themeAutoHint">Same as this device</span>
               </span>
             </button>
             <button type="button" class="theme-option" role="menuitemradio" data-set-theme="light" aria-checked="false">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              <span>Light</span>
+              <span data-i18n="themeLight">Light</span>
             </button>
             <button type="button" class="theme-option" role="menuitemradio" data-set-theme="dark" aria-checked="false">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.6A7.4 7.4 0 0 1 9.4 4 7.2 7.2 0 1 0 20 14.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-              <span>Dark</span>
+              <span data-i18n="themeDark">Dark</span>
             </button>
           </div>
         </div>
-        <a class="dk-back" href="https://roxanatapia.dev/">Back to portfolio</a>
+        <a class="btn btn-primary dk-exit" href="https://roxanatapia.dev/" data-i18n="backPortfolio">Back to portfolio</a>
       </div>
     </div>
-    <p class="dk-note">Portfolio demo · fictional business</p>
+    <p class="dk-note" data-i18n="disclaimer">Portfolio demo · fictional business · sample data</p>
   </header>
-  <main class="wrap" id="chat">
-    <section class="phone" aria-label="Maple Street Plumbing">
+  <main class="layout" id="main">
+    <section class="story" aria-labelledby="hero-heading">
+      <article class="hero-card">
+        <img class="hero-shot" src="/maple-tour-story.jpg" width="1152" height="864" alt="A quiet desk with a plant, a clipboard, a phone showing a chat, and a mug, with a city skyline behind." data-i18n-alt="heroAlt">
+        <p class="hero-kicker" data-i18n="subtitle">AI Front Desk · Fictional demo business</p>
+        <h1 id="hero-heading" data-i18n="hero">Customer questions answered, even after hours.</h1>
+        <div class="coral-rule" aria-hidden="true"></div>
+        <p class="hero-shell" data-i18n="shell">This portfolio demo is Roxana Tapia's shell. Maple Street Plumbing is the fictional business inside it.</p>
+        <p class="hero-intro" data-i18n="intro">Maple Street Plumbing is a fictional business made for this demo. The front desk answers only from its pages and price list, and sends urgent cases straight to a call.</p>
+      </article>
+      <article class="case-card">
+        <h2 data-i18n="problemLabel">The problem</h2>
+        <p data-i18n="problem">After hours, a customer still asks about hours, a price, or a leak. A guessed answer is worse than a clear request to call.</p>
+        <h2 data-i18n="doesLabel">What the app does</h2>
+        <ol class="case-steps">
+          <li data-i18n="does1">Answers only from Maple Street Plumbing's pages and price list.</li>
+          <li data-i18n="does2">Sends urgent cases straight to a call.</li>
+          <li data-i18n="does3">Says when a question is not about this plumbing business.</li>
+        </ol>
+        <h2 data-i18n="techLabel">Tech</h2>
+        <ul class="tech-chips">
+          <li>Python</li>
+          <li data-i18n="hostedAi">Hosted AI API</li>
+          <li data-i18n="testsChip">Automated tests</li>
+        </ul>
+        <p class="trust-line" data-i18n="trust">During development I work with mock or anonymized files, keep model training turned off on my tools, and review every change myself before it ships.</p>
+        <p class="handoff-line" data-i18n="handoff">You get the full setup to run on your own server, with no vendor lock-in.</p>
+        <p class="case-link"><a href="https://roxanatapia.dev/cases/front-desk" data-i18n="howBuilt">How it's built</a></p>
+      </article>
+      <article class="cta-card">
+        <p class="cta-line" data-i18n="wantThis">Want this for your business?</p>
+        <a class="btn btn-primary" href="__BOOKING_URL__" target="_blank" rel="noopener noreferrer" data-i18n="bookCall">Book a call</a>
+      </article>
+    </section>
+    <section class="phone" aria-label="Maple Street Plumbing" data-i18n-aria="chatLabel">
       <header class="phone-top">
-        <h2>Maple Street Plumbing</h2>
-        <p class="demo">Demo for a fictional plumbing business. It only answers from Maple Street Plumbing's pages.</p>
+        <div class="phone-heading">
+          <h2>Maple Street Plumbing</h2>
+          <p class="demo" data-i18n="demoLine">Demo for a fictional plumbing business. It only answers from Maple Street Plumbing's pages.</p>
+        </div>
+        <button type="button" class="btn btn-secondary reset-demo" id="reset-demo" data-i18n="reset">Reset demo</button>
       </header>
       <div id="thread" class="thread" aria-live="polite">
         <div class="empty" id="empty">
-          <p class="greeting">Hi, I'm the Maple Street front desk.<br>How can I help?</p>
-          <ul class="dk-chips case-chips" id="chips">
-            <li><button type="button" data-message="It's Saturday night and my sink is leaking">It's Saturday night and my sink is leaking</button></li>
-            <li><button type="button" data-message="How much is drain cleaning?">How much is drain cleaning?</button></li>
-            <li><button type="button" data-message="Water heater price?">Water heater price?</button></li>
-            <li><button type="button" data-message="Do you sell pizza?">Do you sell pizza?</button></li>
-          </ul>
+          <p class="greeting"><span data-i18n="greeting">Hi, I'm the Maple Street front desk.</span><br><span data-i18n="help">How can I help?</span></p>
         </div>
       </div>
+      <div class="scenario" id="scenario">
+        <p class="scenario-label" id="scenario-label" data-i18n="tryAnother">Try another scenario</p>
+        <ul class="dk-chips case-chips" id="chips">
+          <li><button type="button" data-message="It's Saturday night and my sink is leaking" data-i18n="chipLeak">It's Saturday night and my sink is leaking</button></li>
+          <li><button type="button" data-message="How much is drain cleaning?" data-i18n="chipDrain">How much is drain cleaning?</button></li>
+          <li><button type="button" data-message="Water heater price?" data-i18n="chipHeater">Water heater price?</button></li>
+          <li><button type="button" data-message="Do you sell pizza?" data-i18n="chipPizza">Do you sell pizza?</button></li>
+        </ul>
+      </div>
       <form id="composer" class="composer">
-        <label class="visually-hidden" for="message">Message</label>
+        <label class="visually-hidden" for="message" data-i18n="messageLabel">Message</label>
         <div class="row">
-          <textarea id="message" name="message" rows="1" aria-describedby="message-hint"></textarea>
-          <button id="send" class="btn btn-primary" type="submit">Send</button>
+          <textarea id="message" name="message" rows="1" aria-describedby="message-hint" placeholder="Ask about hours, prices, or an urgent leak..." data-i18n-placeholder="placeholder"></textarea>
+          <button id="send" class="btn btn-primary" type="submit" data-i18n="send">Send</button>
         </div>
-        <p id="message-hint" class="hint">Press Enter to send. Shift+Enter adds a new line.</p>
+        <p id="message-hint" class="hint" data-i18n="enterHint">Press Enter to send. Shift+Enter adds a new line.</p>
       </form>
     </section>
   </main>
   <footer class="dk-footer">
-    <div class="dk-footer-slot">
-      <a href="https://roxanatapia.dev/">Built by Roxana Tapia</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://roxanatapia.dev/cases/front-desk">How it's built</a>
-      <span aria-hidden="true">·</span>
-      <a href="__BOOKING_URL__" target="_blank" rel="noopener noreferrer">Book a call</a>
+    <div class="site-footer-inner">
+      <p class="find-kicker" data-i18n="findMe">Find me on</p>
+      <nav class="find-row" data-i18n-aria="findMe" aria-label="Find me on">
+        <a class="find-link" href="https://github.com/RoxanaTapia" target="_blank" rel="noopener noreferrer">
+          <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="find-link" href="https://www.upwork.com/freelancers/roxanadev" target="_blank" rel="noopener noreferrer">
+          <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>
+          <span>Upwork</span>
+        </a>
+        <a class="find-link" href="https://www.malt.com/profile/roxanatapia" target="_blank" rel="noopener noreferrer">
+          <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 19.2V4.8h3.1l5.7 8.2 5.7-8.2h3.1v14.4h-2.8V9.6l-6 8.6-6-8.6v9.6z"/></svg>
+          <span>Malt</span>
+        </a>
+        <a class="find-link" href="https://www.fiverr.com/s/0DE5N2y" target="_blank" rel="noopener noreferrer">
+          <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.4 4.2h9.2v2.5H9.2v3.2h5.4v2.4H9.2V19.8H6.4z"/><circle cx="17.5" cy="5.6" r="1.7" fill="currentColor"/></svg>
+          <span>Fiverr</span>
+        </a>
+        <a class="find-link" href="https://www.freelancermap.de/profil/python-specialist-private-ai-und-automation-data-engineer" target="_blank" rel="noopener noreferrer">
+          <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.3723 0 0 5.3723 0 12s5.3723 12 12 12l-.0115-1.3962H12c5.857 0 10.6038-4.7469 10.6038-10.6038H24c0-6.6277-5.3723-12-12-12m0 21.2054c-5.0838 0-9.2054-4.1216-9.2054-9.2054S6.9162 2.7923 12 2.7923s9.2054 4.1215 9.2054 9.2054S17.0838 21.203 12 21.203zm6.3254-4.597c3.577-5.0492.173-10.2115-2.8639-11.6146-3.6092.5747-6.8607 3.9254-7.2323 7.9108 2.8177 4.8162 8.5039 4.223 10.0985 3.7039m-9.9115-1.4493c.2653 1.6362.7246 3.247 1.703 4.4377 3.4246.8839 6.45-.7823 7.9431-2.6423-3.15 1.463-6.6623.623-9.6438-1.7954M4.7054 9.0715c-1.897 4.9939 1.3246 9.1431 4.6754 10.3039-1.0754-1.3108-1.8531-3.1639-2.0516-4.9985-1.4307-1.4307-2.4115-3.2492-2.6261-5.3054M14.31 4.53c-3.09-1.0062-6.0508.1915-7.7423 1.7954.0438 2.0746.3761 3.6946.9092 5.07.7316-3.48 3.5516-6.3416 6.8331-6.863"/></svg>
+          <span>freelancermap</span>
+        </a>
+        <a class="find-link" href="https://www.linkedin.com/in/roxana-tapia/" target="_blank" rel="noopener noreferrer">
+          <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </nav>
+      <div class="footer-bar">
+        <div class="footer-id">
+          <p class="footer-name">Roxana Tapia</p>
+          <p class="footer-role" data-i18n="roleTitle">Senior AI Engineer · AI engineering for documents · Ex-Zalando · M.Sc. TU Berlin</p>
+        </div>
+        <a class="footer-email" href="mailto:roxana@roxanatapia.dev">roxana@roxanatapia.dev</a>
+      </div>
     </div>
   </footer>
   <script src="/demo-kit/theme.js"></script>

@@ -121,13 +121,14 @@ class IconChecks(unittest.TestCase):
 
 
 class DemoKitCopyChecks(unittest.TestCase):
-    def test_the_copied_kit_matches_version_2(self):
-        """The copied demo kit matches version 2."""
+    def test_the_copied_kit_matches_version_3(self):
+        """The copied demo kit matches version 3."""
         self.assertTrue((KIT / "check-hash.sh").is_file())
-        self.assertEqual((KIT / "VERSION").read_text(encoding="utf-8").strip(), "2")
+        self.assertEqual((KIT / "VERSION").read_text(encoding="utf-8").strip(), "3")
         pin = (ROOT / "vendor" / "DEMO-KIT.txt").read_text(encoding="utf-8")
-        self.assertIn("5ad3b4bfc52f411cb6a634651a13bd62f9d3e584", pin)
-        self.assertIn("Version: 2", pin)
+        self.assertIn("5175e9e6adc91c286cc8bd9915550f8dfbbb998f", pin)
+        self.assertIn("Version: 3", pin)
+        self.assertFalse((KIT / "mark.png").exists())
         done = subprocess.run(
             ["sh", "check-hash.sh"],
             cwd=KIT,

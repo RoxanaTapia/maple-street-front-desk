@@ -448,6 +448,21 @@ jobs:
       - name: Run automated tests
         run: python3 scripts/run_checks.py tests/test_brand.py:IconChecks
 
+  demo-polish:
+    name: The demo page layout and language toggle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Run automated tests
+        run: python3 scripts/run_checks.py tests/test_demo_polish.py:DemoPolishChecks
+
   demo-kit-copy:
     name: The demo kit copy matches
     runs-on: ubuntu-latest
@@ -459,7 +474,7 @@ jobs:
         working-directory: vendor/demo-kit
         run: |
           sha256sum --quiet -c SHA256SUMS
-          test "$(cat VERSION)" = "2"
+          test "$(cat VERSION)" = "3"
 
       - name: Set up Python
         uses: actions/setup-python@v5
