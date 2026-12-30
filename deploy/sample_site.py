@@ -1,0 +1,19 @@
+"""Serve the sample site. The work lives in apps/demo/sample_site.py.
+
+Usage: python3 deploy/sample_site.py [--port PORT]
+"""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+_SRC = ROOT / "src"
+_DEMO = ROOT / "apps" / "demo"
+for path in (str(_SRC), str(_DEMO)):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+import sample_site
+
+if __name__ == "__main__":
+    raise SystemExit(sample_site.main())
