@@ -61,7 +61,7 @@ class HoursFaqAnswerChecks(unittest.TestCase):
         pages = read_pages.read_pages(self.site.base)
         hours = next(page for page in pages if page["name"] == "Hours & FAQ")
         self.assertEqual(hours["status"], "read")
-        page_html = (ROOT / "sample-site" / "hours.html").read_text(encoding="utf-8")
+        page_html = (ROOT / "apps" / "demo" / "site" / "hours.html").read_text(encoding="utf-8")
         self.assertIn("Do you install septic systems?", page_html)
         self.assertIn("Are you licensed and insured?", page_html)
         self.assertIn("Do you do after-hours emergency callouts?", page_html)

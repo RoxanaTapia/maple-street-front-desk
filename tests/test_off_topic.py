@@ -112,16 +112,15 @@ class OffTopicReplyChecks(unittest.TestCase):
             answer_reply.write_answer("Do you sell pizza?", pages, text=sample),
             "Ask about the pipes.",
         )
-        for name in (
-            "answer_reply.py",
-            "front_desk.py",
-            "price_reply.py",
-            "demo_chat.py",
-            "urgent_reply.py",
-        ):
-            source = (SCRIPTS / name).read_text(encoding="utf-8")
-            self.assertNotIn(OFF_TOPIC, source, name)
-            self.assertNotIn(callback, source, name)
+        sources = [
+            SCRIPTS / name
+            for name in ("answer_reply.py", "front_desk.py", "price_reply.py", "urgent_reply.py")
+        ]
+        sources.extend(sorted((ROOT / "apps" / "demo").glob("*.py")))
+        for path in sources:
+            source = path.read_text(encoding="utf-8")
+            self.assertNotIn(OFF_TOPIC, source, path.name)
+            self.assertNotIn(callback, source, path.name)
         for path in (
             ROOT / "docs" / "behaviour.md",
             ROOT / "docs" / "how-it-works.md",

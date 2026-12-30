@@ -19,9 +19,9 @@ if str(SCRIPTS) not in sys.path:
 
 import demo_chat
 
-PAGE = ROOT / "demo" / "index.html"
-SCRIPT = ROOT / "demo" / "chat.js"
-STYLE = ROOT / "demo" / "style.css"
+PAGE = ROOT / "apps" / "demo" / "chat" / "index.html"
+SCRIPT = ROOT / "apps" / "demo" / "chat" / "chat.js"
+STYLE = ROOT / "apps" / "demo" / "chat" / "style.css"
 
 GREETING = "Hi, I'm the Maple Street front desk."
 HELP = "How can I help?"

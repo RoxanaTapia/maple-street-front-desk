@@ -22,10 +22,10 @@ if str(SCRIPTS) not in sys.path:
 
 import demo_chat
 
-PAGE = ROOT / "demo" / "index.html"
-SCRIPT = ROOT / "demo" / "chat.js"
-STYLE = ROOT / "demo" / "style.css"
-STORY = ROOT / "demo" / "maple-tour-story.jpg"
+PAGE = ROOT / "apps" / "demo" / "chat" / "index.html"
+SCRIPT = ROOT / "apps" / "demo" / "chat" / "chat.js"
+STYLE = ROOT / "apps" / "demo" / "chat" / "style.css"
+STORY = ROOT / "apps" / "demo" / "chat" / "maple-tour-story.jpg"
 
 
 class _Demo:

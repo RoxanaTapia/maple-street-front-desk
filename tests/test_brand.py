@@ -81,7 +81,7 @@ class IconChecks(unittest.TestCase):
             "/favicon.svg": KIT / "favicon.svg",
             "/favicon-32.png": KIT / "favicon-32.png",
             "/apple-touch-icon.png": KIT / "apple-touch-icon.png",
-            "/favicon.ico": ROOT / "demo" / "favicon.ico",
+            "/favicon.ico": ROOT / "apps" / "demo" / "chat" / "favicon.ico",
         }
         self.assertEqual(set(expected), set(ICONS))
         for path, file_path in expected.items():

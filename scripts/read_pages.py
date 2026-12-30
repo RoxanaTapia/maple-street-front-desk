@@ -87,7 +87,7 @@ def _page_names(section_lines):
 
 
 def _paths_on_the_sample_site():
-    index = (ROOT / "sample-site" / "index.html").read_text(encoding="utf-8")
+    index = (ROOT / "apps" / "demo" / "site" / "index.html").read_text(encoding="utf-8")
     paths = {}
     for href, label in _NAV_LINK.findall(index):
         name = unescape(label).strip()
