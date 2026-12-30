@@ -12,4 +12,4 @@ Visit order:
 - `agreed.py`: the sentences in the agreements
 - `chat_limit.py`: the public chat daily count
 
-The old commands in `scripts/` still start the same work.
+The old commands in `scripts/` still start the same work. The start files in `deploy/` do the same job.

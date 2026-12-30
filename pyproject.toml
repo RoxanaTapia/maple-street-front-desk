@@ -12,3 +12,8 @@ select = ["E", "F", "I"]
 # Demo modules add src/ to the path before importing the front desk.
 "apps/demo/*.py" = ["E402"]
 "scripts/*.py" = ["E402"]
+"deploy/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+# tests/src and tests/apps share names with the real src/ and apps/ folders.
+addopts = "--import-mode=importlib"

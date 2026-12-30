@@ -13,3 +13,5 @@ Visit order:
 - `files.py`: the files this server may send
 
 The chat page is in `chat/`. The sample pages are in `site/`.
+
+Start the chat with `python3 scripts/demo_chat.py`, or with `python3 deploy/start.py`.

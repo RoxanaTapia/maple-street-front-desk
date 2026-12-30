@@ -28,6 +28,7 @@ Public writing uses plain words, with no em dashes and no square brackets.
 | Public | [docs/setup-guide.md](docs/setup-guide.md), [docs/developer-guide.md](docs/developer-guide.md) | Setup, and the notes for someone changing the code |
 | Demo | [apps/demo/](apps/demo/), [vendor/demo-kit/](vendor/demo-kit/) | The chat page, the sample pages, and the shared header, theme, icons, and fonts |
 | Core | [src/](src/), [src/answer_kinds/](src/answer_kinds/) | The front desk, the page reader, and one file for each kind of reply |
+| Deploy | [deploy/](deploy/) | The start files for the demo chat and the sample pages |
 | Scripts | [scripts/](scripts/) | The old start commands, the demo chat wrappers, and the test runner |
 | Agents | [.cursor/rules/](.cursor/rules/), [.cursor/team/](.cursor/team/README.md), [.cursor/commands/](.cursor/commands/run-checks.md) | The rules, the roles, and the shortcuts |
 | Checks | [tests/](tests/), [scripts/run_checks.py](scripts/run_checks.py), [.github/workflows/ci.yml](.github/workflows/ci.yml) | The automated tests, the runner, and the workflow on every proposed change |
