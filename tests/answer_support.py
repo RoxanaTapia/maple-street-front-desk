@@ -14,8 +14,9 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-import agreed
 import serve_sample_site
+
+import agreed
 
 AGREEMENTS = ROOT / "docs" / "agreements.md"
 CLOCK = re.compile(r"\d{1,2}:\d{2} am to \d{1,2}:\d{2} pm", re.IGNORECASE)

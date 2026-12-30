@@ -16,12 +16,7 @@ for _folder in (_ROOT / "tests", _ROOT / "scripts"):
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
-import answer_reply
-import front_desk
-import price_reply
-import read_pages
 import serve_sample_site
-import urgent_reply
 from answer_support import (
     CLOCK,
     RunningSite,
@@ -29,6 +24,12 @@ from answer_support import (
     page_named,
     question_rows,
 )
+
+import answer_reply
+import front_desk
+import price_reply
+import read_pages
+import urgent_reply
 
 
 class AnswerChecks(unittest.TestCase):

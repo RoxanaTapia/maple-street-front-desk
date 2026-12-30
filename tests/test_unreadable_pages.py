@@ -24,10 +24,11 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import serve_sample_site
+
 import answer_reply
 import front_desk
 import read_pages
-import serve_sample_site
 import urgent_reply
 
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"

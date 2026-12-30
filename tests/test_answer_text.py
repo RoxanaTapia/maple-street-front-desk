@@ -18,17 +18,18 @@ for _folder in (_ROOT / "tests", _ROOT / "scripts"):
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
-import answer_reply
-import front_desk
-import price_reply
 import serve_sample_site
-import urgent_reply
 from answer_support import (
     ROOT,
     RunningSite,
     _SavedEnv,
     _wrapped_forms,
 )
+
+import answer_reply
+import front_desk
+import price_reply
+import urgent_reply
 
 
 class FactFirstChecks(unittest.TestCase):
