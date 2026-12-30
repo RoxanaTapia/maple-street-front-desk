@@ -9,3 +9,7 @@ select = ["E", "F", "I"]
 [tool.ruff.lint.per-file-ignores]
 # Tests import project modules after adding scripts/ to the path.
 "tests/*.py" = ["E402"]
+# Demo modules add scripts/ to the path before importing the front desk.
+"apps/demo/*.py" = ["E402"]
+"scripts/demo_chat.py" = ["E402"]
+"scripts/serve_sample_site.py" = ["E402"]

@@ -225,12 +225,12 @@ class DemoChatChecks(unittest.TestCase):
         self.assertNotIn("<script>", raw)
         self.assertNotIn("<img", raw)
         self.assertIn("application/json", headers.get("Content-Type", ""))
-        script = (ROOT / "demo" / "chat.js").read_text(encoding="utf-8")
+        script = (ROOT / "apps" / "demo" / "chat" / "chat.js").read_text(encoding="utf-8")
         self.assertIn("textContent", script)
         self.assertNotIn("innerHTML", script)
         self.assertNotIn("insertAdjacentHTML", script)
         self.assertNotIn("document.write", script)
-        page = (ROOT / "demo" / "index.html").read_text(encoding="utf-8")
+        page = (ROOT / "apps" / "demo" / "chat" / "index.html").read_text(encoding="utf-8")
         self.assertIn('name="viewport"', page)
         self.assertIn(DEMO_LINE, page)
 
@@ -270,11 +270,16 @@ class DemoChatChecks(unittest.TestCase):
             self.assertNotIn(secret, raw, message)
             self.assertNotIn(secret, parsed["reply"], message)
             self.assertNotIn(secret, str(headers), message)
-        for name in ("demo/index.html", "demo/style.css", "demo/chat.js", "scripts/demo_chat.py"):
+        for name in (
+            "apps/demo/chat/index.html",
+            "apps/demo/chat/style.css",
+            "apps/demo/chat/chat.js",
+            "scripts/demo_chat.py",
+        ):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertNotIn(secret, text, name)
             self.assertNotIn("sk-ant-", text, name)
-        source = (ROOT / "scripts" / "demo_chat.py").read_text(encoding="utf-8")
+        source = (ROOT / "apps" / "demo" / "server.py").read_text(encoding="utf-8")
         self.assertNotIn("print(os.environ", source)
         self.assertIn("def log_message", source)
 
@@ -394,7 +399,7 @@ class DemoChatChecks(unittest.TestCase):
         logged = "\n".join(notes) + stderr.getvalue()
         self.assertNotIn(token, logged)
         self.assertNotIn(secret, logged)
-        source = (ROOT / "scripts" / "demo_chat.py").read_text(encoding="utf-8")
+        source = (ROOT / "apps" / "demo" / "server.py").read_text(encoding="utf-8")
         self.assertNotIn("logging", source)
         self.assertNotIn(secret, source)
         self.assertNotIn(token, source)
@@ -421,15 +426,15 @@ class DemoChatChecks(unittest.TestCase):
         os.environ["DEMO_HOST"] = "http://127.0.0.1"
         with self.assertRaises(ValueError):
             demo_chat.listen_address()
-        source = (ROOT / "scripts" / "demo_chat.py").read_text(encoding="utf-8")
+        source = (ROOT / "apps" / "demo" / "listen.py").read_text(encoding="utf-8")
         self.assertIn("DEMO_HOST", source)
         self.assertIn("DEMO_PORT", source)
         self.assertEqual(demo_chat.DEFAULT_HOST, "127.0.0.1")
 
     def test_enter_sends_the_message(self):
         """Press Enter sends the message, and Shift+Enter adds a new line."""
-        page = (ROOT / "demo" / "index.html").read_text(encoding="utf-8")
-        script = (ROOT / "demo" / "chat.js").read_text(encoding="utf-8")
+        page = (ROOT / "apps" / "demo" / "chat" / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "apps" / "demo" / "chat" / "chat.js").read_text(encoding="utf-8")
         self.assertIn("Press Enter to send. Shift+Enter adds a new line.", page)
         self.assertIn('id="message-hint"', page)
         self.assertIn("keydown", script)

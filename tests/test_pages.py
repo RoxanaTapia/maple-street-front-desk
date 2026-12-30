@@ -151,7 +151,7 @@ class PageListChecks(unittest.TestCase):
 
     def test_every_page_shows_the_fictional_banner(self):
         """Every page shows the banner that this business is fictional."""
-        css = (ROOT / "sample-site" / "style.css").read_text(encoding="utf-8")
+        css = (ROOT / "apps" / "demo" / "site" / "style.css").read_text(encoding="utf-8")
         self.assertIn(".banner", css)
         banner_rule = css.split(".banner", 1)[1].split("}", 1)[0]
         self.assertNotIn("display: none", banner_rule)
@@ -164,7 +164,7 @@ class PageListChecks(unittest.TestCase):
 
     def test_every_agreed_page_appears_on_the_page_list(self):
         """Every agreed page appears on the page list with its title, address, and status."""
-        source = (SCRIPTS / "serve_sample_site.py").read_text(encoding="utf-8")
+        source = (ROOT / "apps" / "demo" / "sample_site.py").read_text(encoding="utf-8")
         self.assertRegex(source, r"(?m)^pricing_live = True\b")
         agreed = read_pages.agreed_pages()
         self.assertEqual([page["name"] for page in agreed], AGREED_NAMES)
@@ -231,7 +231,7 @@ class PageListChecks(unittest.TestCase):
         self.assertIn("030 0000 0000", agreements)
         self.assertIn(contact_line, agreements)
         blobs = []
-        for path in sorted((ROOT / "sample-site").iterdir()):
+        for path in sorted((ROOT / "apps" / "demo" / "site").iterdir()):
             if path.suffix in {".html", ".css"}:
                 blobs.append(path.read_text(encoding="utf-8"))
         combined = "\n".join(blobs)
@@ -405,7 +405,8 @@ class QuestionCoverageChecks(unittest.TestCase):
         self.assertEqual(page_named(drain["detail"]), "Pricing")
         amount = PRICE.search(drain["detail"])
         self.assertIsNotNone(amount)
-        pricing_page = (ROOT / "sample-site" / "pricing.html").read_text(encoding="utf-8")
+        pricing_html = ROOT / "apps" / "demo" / "site" / "pricing.html"
+        pricing_page = pricing_html.read_text(encoding="utf-8")
         self.assertIn("drain cleaning", pricing_page.lower())
         self.assertIn(amount.group(0), pricing_page)
         clean = next(row for row in rows if row["question"] == "Do you clean drains?")
@@ -418,25 +419,27 @@ class QuestionCoverageChecks(unittest.TestCase):
         self.assertIn(clean_amount.group(0), pricing_page)
 
         saturday = next(row for row in rows if row["question"] == "Are you open Saturdays?")
-        hours = (ROOT / "sample-site" / "hours.html").read_text(encoding="utf-8")
+        hours = (ROOT / "apps" / "demo" / "site" / "hours.html").read_text(encoding="utf-8")
         stamps = re.findall(r"\d{1,2}:\d{2} am to \d{1,2}:\d{2} pm", saturday["detail"])
         self.assertTrue(stamps, saturday["detail"])
         for stamp in stamps:
             self.assertIn(stamp, hours)
         self.assertIn("sunday: closed", hours.lower())
 
-        contact = (ROOT / "sample-site" / "contact.html").read_text(encoding="utf-8").lower()
+        contact_html = ROOT / "apps" / "demo" / "site" / "contact.html"
+        contact = contact_html.read_text(encoding="utf-8").lower()
         self.assertIn("book or cancel", contact)
 
         call_out = next(row for row in rows if row["question"] == "How much is a call-out?")
         self.assertEqual(page_named(call_out["detail"]), "Services")
         fee = PRICE.search(call_out["detail"])
         self.assertIsNotNone(fee)
-        services = (ROOT / "sample-site" / "services.html").read_text(encoding="utf-8")
+        services = (ROOT / "apps" / "demo" / "site" / "services.html").read_text(encoding="utf-8")
         self.assertIn(fee.group(0), services)
         self.assertIn("The call-out fee is $99.", services)
 
-        area = (ROOT / "sample-site" / "service-area.html").read_text(encoding="utf-8").lower()
+        area_html = ROOT / "apps" / "demo" / "site" / "service-area.html"
+        area = area_html.read_text(encoding="utf-8").lower()
         self.assertNotIn("moorestown", area)
         self.assertNotIn("water heater", pricing_page.lower())
         self.assertNotIn("How long is your warranty?", [row["question"] for row in rows])
@@ -462,7 +465,7 @@ class QuestionCoverageChecks(unittest.TestCase):
 
 def _sample_file(path):
     relative = "index.html" if path == "/" else path.lstrip("/")
-    return ROOT / "sample-site" / relative
+    return ROOT / "apps" / "demo" / "site" / relative
 
 
 if __name__ == "__main__":

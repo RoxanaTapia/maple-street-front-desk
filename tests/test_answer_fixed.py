@@ -80,10 +80,14 @@ class OutageReplyChecks(unittest.TestCase):
         self.assertIn("## When the assistant can't look it up\n", agreements)
         self.assertEqual(agreements.count(missing), 1)
         self.assertEqual(agreements.count(outage), 1)
-        for name in ("answer_reply.py", "price_reply.py", "front_desk.py", "demo_chat.py"):
-            source = (SCRIPTS / name).read_text(encoding="utf-8")
-            self.assertNotIn(missing, source, name)
-            self.assertNotIn(outage, source, name)
+        sources = [
+            SCRIPTS / name for name in ("answer_reply.py", "price_reply.py", "front_desk.py")
+        ]
+        sources.extend(sorted((ROOT / "apps" / "demo").glob("*.py")))
+        for path in sources:
+            source = path.read_text(encoding="utf-8")
+            self.assertNotIn(missing, source, path.name)
+            self.assertNotIn(outage, source, path.name)
         sample = (
             "## When the pages don't say\n\n> Call the office.\n\n"
             "## When the assistant can't look it up\n\n> The lookup is down.\n"

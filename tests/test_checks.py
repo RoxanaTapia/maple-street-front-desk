@@ -35,6 +35,8 @@ REQUIRED_FILES = (
     "scripts/agreed.py",
     "scripts/read_pages.py",
     "scripts/serve_sample_site.py",
+    "apps/demo/app.py",
+    "apps/demo/sample_site.py",
     "scripts/urgent_reply.py",
     "scripts/price_reply.py",
     "scripts/answer_reply.py",

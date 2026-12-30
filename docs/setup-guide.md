@@ -24,7 +24,7 @@ If something looks wrong, tell the person who installed it.
 
 You can update the hours, the FAQ, the prices, and the contact info yourself.
 
-1. Open the page that holds those words: [Hours and FAQ](../sample-site/hours.html), [Prices](../sample-site/pricing.html), or [Contact](../sample-site/contact.html).
+1. Open the page that holds those words: [Hours and FAQ](../apps/demo/site/hours.html), [Prices](../apps/demo/site/pricing.html), or [Contact](../apps/demo/site/contact.html).
 2. Click the pencil, change the words a visitor reads, then choose Propose changes. That is a pull request: a proposed change you make in the browser.
 3. The automated tests run on it. It goes live only after it is approved and installed, which means the installer puts the approved change into your running front desk.
 
