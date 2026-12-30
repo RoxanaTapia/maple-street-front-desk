@@ -113,7 +113,7 @@ class UrgentReplyChecks(unittest.TestCase):
         """The words and the reply are read from your agreements."""
         words = quoted_urgent_words()
         reply = blockquote_reply()
-        source = (SCRIPTS / "urgent_reply.py").read_text(encoding="utf-8")
+        source = (ROOT / "src" / "urgent_reply.py").read_text(encoding="utf-8")
         behaviour = (ROOT / "docs" / "behaviour.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         how = (ROOT / "docs" / "how-it-works.md").read_text(encoding="utf-8")

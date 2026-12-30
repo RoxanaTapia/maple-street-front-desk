@@ -29,11 +29,12 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import demo_chat
+import serve_sample_site
+
 import answer_reply
 import chat_limit
-import demo_chat
 import front_desk
-import serve_sample_site
 import urgent_reply
 
 BERLIN = ZoneInfo("Europe/Berlin")

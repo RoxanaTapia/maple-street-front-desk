@@ -21,9 +21,6 @@ for _folder in (_ROOT / "tests", _ROOT / "scripts"):
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
-import answer_reply
-import front_desk
-import read_pages
 import serve_sample_site
 from answer_support import (
     AGREEMENTS,
@@ -32,6 +29,10 @@ from answer_support import (
     _SavedEnv,
     docs,
 )
+
+import answer_reply
+import front_desk
+import read_pages
 
 
 class ClaudeAnswerChecks(unittest.TestCase):

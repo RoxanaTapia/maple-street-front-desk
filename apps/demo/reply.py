@@ -17,7 +17,11 @@ if str(_SCRIPTS) not in sys.path:
 import answer_reply
 import chat_limit
 import front_desk
-from sources import cited_sources
+
+if __package__:
+    from .sources import cited_sources
+else:
+    from sources import cited_sources
 
 # A real key is long. A short setting is left alone so a reply is not damaged.
 _KEY_MIN = 20

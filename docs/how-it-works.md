@@ -2,7 +2,7 @@
 
 The assistant checks a message for an emergency, answers from the business's pages, and sends the reply only when every price matches those pages and belongs to the service the customer asked about.
 
-The urgent reply, the call-us sentences, the off-topic reply, the discount reply, the reply for a service the pages don't list, and the test questions are read from [What we've agreed](agreements.md). `scripts/agreed.py` is the one reader the other scripts use.
+The urgent reply, the call-us sentences, the off-topic reply, the discount reply, the reply for a service the pages don't list, and the test questions are read from [What we've agreed](agreements.md). `src/agreed.py` is the one reader the other files use.
 
 ```mermaid
 flowchart LR
@@ -17,12 +17,12 @@ flowchart LR
 
 | | What happens | Script | Ready? |
 |---|---|---|---|
-| 1 | Spot an emergency | `scripts/urgent_reply.py` | Yes |
-| 2 | Read the pages | `scripts/read_pages.py` | Yes |
-| 3 | Write the answer | `scripts/answer_reply.py`, kinds in `scripts/answer_kinds/` | Yes |
-| 4 | Check every price | `scripts/price_reply.py` | Yes |
+| 1 | Spot an emergency | `src/urgent_reply.py` | Yes |
+| 2 | Read the pages | `src/read_pages.py` | Yes |
+| 3 | Write the answer | `src/answer_reply.py`, kinds in `src/answer_kinds/` | Yes |
+| 4 | Check every price | `src/price_reply.py` | Yes |
 
-`scripts/front_desk.py` runs these four parts in order. Start the sample site first. [Try it yourself](#try-it-yourself) is at the end.
+`src/front_desk.py` runs these four parts in order. The old `scripts/` commands still run the same work. Start the sample site first. [Try it yourself](#try-it-yourself) is at the end.
 
 ## 1 · Spot an emergency
 
@@ -84,7 +84,7 @@ Every sample page shows a banner that this business is fictional.
 
 *A question gets a short answer from the business's pages, the off-topic reply when it is clearly about something else, the callback reply when the pages don't cover it, or the outage reply when the call fails.*
 
-The command and the import stay `scripts/answer_reply.py`. The kinds of reply live in `scripts/answer_kinds/`.
+The command stays `scripts/answer_reply.py`. The kinds of reply live in `src/answer_kinds/`.
 
 - `off_topic.py` spots a question that is clearly about something else, and a discount ask.
 - `hours.py` answers opening hours and a Saturday booking.
@@ -177,7 +177,7 @@ python3 scripts/answer_reply.py 'Are you open Saturdays?'
 
 The answer is short and names the page. `CLAUDE_MODEL` is optional, and the default is set in the code.
 
-To see the note for a page that can't be opened, set `pricing_live = False` in `scripts/serve_sample_site.py`, run `python3 scripts/demo_chat.py`, ask a question, then read `logs/error-notes.log`. Set `pricing_live` back to `True` afterwards. Asking again within the hour does not add another line for that page.
+To see the note for a page that can't be opened, set `pricing_live = False` in `apps/demo/sample_site.py`, run `python3 scripts/demo_chat.py`, ask a question, then read `logs/error-notes.log`. Set `pricing_live` back to `True` afterwards. Asking again within the hour does not add another line for that page.
 
 ## 4 · Check every price
 

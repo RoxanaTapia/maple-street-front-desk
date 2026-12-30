@@ -43,8 +43,8 @@ This demo front desk is for Maple Street Plumbing, a fictional plumbing business
 ## 🗂️ Repo structure
 
 ```text
-sample-site/               The six pages: home, services, pricing, hours, service area, contact
-demo/                      The chat page
+apps/demo/site/            The six pages: home, services, pricing, hours, service area, contact
+apps/demo/chat/            The chat page
 scripts/
 ├── demo_chat.py           Serves the chat, and starts the pages with it
 ├── front_desk.py          Urgent check, pages, answer, then the price check

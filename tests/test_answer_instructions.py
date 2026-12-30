@@ -14,15 +14,16 @@ for _folder in (_ROOT / "tests", _ROOT / "scripts"):
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
-import answer_reply
-import read_pages
 import serve_sample_site
-import urgent_reply
 from answer_support import (
-    SCRIPTS,
+    ROOT,
     RunningSite,
     _SavedEnv,
 )
+
+import answer_reply
+import read_pages
+import urgent_reply
 
 
 class InstructionChecks(unittest.TestCase):
@@ -88,7 +89,7 @@ class InstructionChecks(unittest.TestCase):
         )
         self.assertEqual(answer_reply.write_answer("Hello", pages, writer=custom), "CUSTOM")
         for name in ("answer_reply.py", "front_desk.py"):
-            source = (SCRIPTS / name).read_text(encoding="utf-8")
+            source = (ROOT / "src" / name).read_text(encoding="utf-8")
             self.assertNotIn(callback, source)
             self.assertNotIn(answer_reply.outage_reply(), source)
             self.assertNotIn(urgent_reply.fixed_urgent_reply(), source)
@@ -96,10 +97,10 @@ class InstructionChecks(unittest.TestCase):
             self.assertNotIn("openai", lowered)
             self.assertNotIn("grok", lowered)
             self.assertNotIn("sk-ant-", lowered)
-        front = (SCRIPTS / "front_desk.py").read_text(encoding="utf-8")
+        front = (ROOT / "src" / "front_desk.py").read_text(encoding="utf-8")
         self.assertNotIn("anthropic", front.lower())
         self.assertNotIn("API_KEY", front)
-        writer = (SCRIPTS / "answer_reply.py").read_text(encoding="utf-8")
+        writer = (ROOT / "src" / "answer_reply.py").read_text(encoding="utf-8")
         self.assertIn("https://api.anthropic.com/v1/messages", writer)
         self.assertIn("ANTHROPIC_API_KEY", writer)
         self.assertIn("CLAUDE_MODEL", writer)

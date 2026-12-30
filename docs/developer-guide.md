@@ -96,9 +96,9 @@ This is where hours, prices, replies, and rules are changed.
 
 The office guide covers hours, FAQ, prices, and contact.
 
-- Hours and FAQ are the visitor text in `sample-site/hours.html`.
-- Prices are the visitor text in `sample-site/pricing.html`.
-- Contact info on the site is the visitor text in `sample-site/contact.html`.
+- Hours and FAQ are the visitor text in `apps/demo/site/hours.html`.
+- Prices are the visitor text in `apps/demo/site/pricing.html`.
+- Contact info on the site is the visitor text in `apps/demo/site/contact.html`.
 - A bigger change is quoted as a new milestone.
 
 ### Agreements edits
@@ -107,7 +107,7 @@ Other edits live on the agreements page. Keep the headings, ask again after a pa
 
 ### Pages and urgent words
 
-- Pages: visitor text in `sample-site/`, and the page names in the first sentence under [Your pages](agreements.md#your-pages).
+- Pages: visitor text in `apps/demo/site/`, and the page names in the first sentence under [Your pages](agreements.md#your-pages).
 - Urgent words: bold phrases under [Urgent messages](agreements.md#urgent-messages), and the `>` lines in that section for the reply.
 - Callback sentence: the `>` lines under [When the pages don't say](agreements.md#when-the-pages-dont-say).
 - Off-topic reply: the `>` lines under [Off-topic questions](agreements.md#off-topic-questions).
@@ -127,7 +127,7 @@ A line with no `?` is the whole question. When that line has a second sentence, 
 
 ### How a page is picked
 
-Each page name needs the same link text in `sample-site/index.html`. A line that is only bold is a group name, and `from` plus a page name picks the page.
+Each page name needs the same link text in `apps/demo/site/index.html`. A line that is only bold is a group name, and `from` plus a page name picks the page.
 
 ### What the code reads
 
