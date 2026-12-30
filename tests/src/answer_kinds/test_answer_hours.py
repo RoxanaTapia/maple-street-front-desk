@@ -10,15 +10,13 @@ import unittest
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[3]
-for _folder in (
-    _ROOT / "scripts",
-    _ROOT / "apps" / "demo",
-    _ROOT / "src",
-    Path(__file__).resolve().parents[1],
-):
+for _folder in (_ROOT / "scripts", _ROOT / "apps" / "demo", _ROOT / "src"):
     _text = str(_folder)
     if _text not in sys.path:
         sys.path.insert(0, _text)
+_HELPERS = str(Path(__file__).resolve().parents[1])
+if _HELPERS not in sys.path:
+    sys.path.append(_HELPERS)
 
 import sample_site
 from running_site import (
