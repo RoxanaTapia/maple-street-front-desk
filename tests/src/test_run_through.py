@@ -11,8 +11,8 @@ don't list. The sentences are read from your agreements. The docstring
 of each test is what the checklist prints.
 
 Run one area with
-python3 scripts/run_checks.py tests/test_run_through.py:RunThroughReplyChecks
-or python3 scripts/run_checks.py tests/test_run_through.py:SecondRunThroughChecks.
+python3 scripts/run_checks.py tests/src/test_run_through.py:RunThroughReplyChecks
+or python3 scripts/run_checks.py tests/src/test_run_through.py:SecondRunThroughChecks.
 """
 
 import os
@@ -23,12 +23,13 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
-import serve_sample_site
+import sample_site
 
 import agreed
 import answer_reply
@@ -61,8 +62,8 @@ ORIGINAL_QUESTIONS = [
 
 class RunningSite:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.httpd = serve_sample_site.make_server("127.0.0.1", 0)
+        sample_site.pricing_live = True
+        self.httpd = sample_site.make_server("127.0.0.1", 0)
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
@@ -85,7 +86,7 @@ class RunningSite:
         self.thread.join(timeout=2)
 
 
-class _SavedEnv:
+class SavedSettings:
     def __init__(self):
         self.key = os.environ.pop("ANTHROPIC_API_KEY", None)
 
@@ -98,12 +99,12 @@ class _SavedEnv:
 
 class RunThroughReplyChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = SavedSettings()
         self.site = RunningSite()
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _reply(self, message, **kwargs):
@@ -276,12 +277,12 @@ class RunThroughReplyChecks(unittest.TestCase):
 
 class SecondRunThroughChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = SavedSettings()
         self.site = RunningSite()
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _reply(self, message, **kwargs):

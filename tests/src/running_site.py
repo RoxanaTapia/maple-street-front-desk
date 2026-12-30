@@ -9,12 +9,13 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
-import serve_sample_site
+import sample_site
 
 import agreed
 
@@ -26,8 +27,8 @@ page_named = agreed.page_named
 
 class RunningSite:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.httpd = serve_sample_site.make_server("127.0.0.1", 0)
+        sample_site.pricing_live = True
+        self.httpd = sample_site.make_server("127.0.0.1", 0)
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
@@ -50,7 +51,7 @@ class RunningSite:
         self.thread.join(timeout=2)
 
 
-class _SavedEnv:
+class HideLiveKey:
     """Keep a developer key from turning the automated tests into a live call."""
 
     def __init__(self):
@@ -68,7 +69,7 @@ class _SavedEnv:
             os.environ["CLAUDE_MODEL"] = self.model
 
 
-class _FrozenClock:
+class FrozenClock:
     """A clock that always reports one instant, so the failure note is exact."""
 
     when = datetime(2026, 11, 7, 15, 30, 0, tzinfo=timezone.utc)
@@ -85,7 +86,7 @@ def docs():
     return [path for path in files if ".git" not in path.parts]
 
 
-def _wrapped_forms(message):
+def wrapped_forms(message):
     """The same words with quotes, markdown, or a question mark around them."""
     forms = [
         f'"{message}"',

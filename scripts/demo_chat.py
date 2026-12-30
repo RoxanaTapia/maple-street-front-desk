@@ -7,9 +7,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-_SCRIPTS = ROOT / "scripts"
+_SRC = ROOT / "src"
 _DEMO = ROOT / "apps" / "demo"
-for path in (str(_SCRIPTS), str(_DEMO)):
+for path in (str(_SRC), str(_DEMO)):
     if path not in sys.path:
         sys.path.insert(0, path)
 

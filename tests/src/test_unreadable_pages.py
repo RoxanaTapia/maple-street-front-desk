@@ -6,7 +6,7 @@ and the replies stay the same. The same page is noted again only after
 an hour. A different page is noted on its own.
 
 Run this area with
-python3 scripts/run_checks.py tests/test_unreadable_pages.py:UnreadablePageNoteChecks
+python3 scripts/run_checks.py tests/src/test_unreadable_pages.py:UnreadablePageNoteChecks
 """
 
 import os
@@ -19,12 +19,13 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
-import serve_sample_site
+import sample_site
 
 import answer_reply
 import front_desk
@@ -36,8 +37,8 @@ STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 class RunningSite:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.httpd = serve_sample_site.make_server("127.0.0.1", 0)
+        sample_site.pricing_live = True
+        self.httpd = sample_site.make_server("127.0.0.1", 0)
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
@@ -60,7 +61,7 @@ class RunningSite:
         self.thread.join(timeout=2)
 
 
-class _SavedEnv:
+class SavedSettings:
     """Keep a developer key from turning the automated tests into a live call."""
 
     def __init__(self):
@@ -80,7 +81,7 @@ class _SavedEnv:
 
 class UnreadablePageNoteChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = SavedSettings()
         self.site = RunningSite()
         self._saved_log = answer_reply.FAILURE_LOG
         self._log_dir = tempfile.TemporaryDirectory()
@@ -90,7 +91,7 @@ class UnreadablePageNoteChecks(unittest.TestCase):
         answer_reply.FAILURE_LOG = self._saved_log
         self._log_dir.cleanup()
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _lines(self):
@@ -133,7 +134,7 @@ class UnreadablePageNoteChecks(unittest.TestCase):
         self.assertNotEqual(drain_live, callback)
         self.assertFalse(answer_reply.FAILURE_LOG.exists())
 
-        serve_sample_site.pricing_live = False
+        sample_site.pricing_live = False
         pages = read_pages.read_pages(self.site.base)
         pricing = next(page for page in pages if page["name"] == "Pricing")
         self.assertEqual(pricing["status"], "unreadable")
@@ -198,7 +199,7 @@ class UnreadablePageNoteChecks(unittest.TestCase):
         callback = answer_reply.callback_reply()
         drain = "How much is a drain cleaning?"
         saturday = "Are you open Saturdays?"
-        serve_sample_site.pricing_live = False
+        sample_site.pricing_live = False
         with self.assertLogs(level="WARNING"):
             self.assertEqual(front_desk.reply_to(drain, base_url=self.site.base), callback)
         self.assertEqual(len(self._lines()), 1)

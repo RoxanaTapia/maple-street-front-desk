@@ -4,7 +4,7 @@ DemoPolishChecks is the "The demo page layout and language toggle" area.
 The docstring of each test is what the checklist prints.
 
 Run one area with
-python3 scripts/run_checks.py tests/test_demo_polish.py:DemoPolishChecks.
+python3 scripts/run_checks.py tests/apps/demo/test_demo_polish.py:DemoPolishChecks.
 """
 
 import sys
@@ -15,10 +15,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[3]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
 import demo_chat
 

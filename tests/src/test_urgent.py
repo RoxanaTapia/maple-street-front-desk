@@ -5,7 +5,7 @@ The words and the reply are read from your agreements. The docstring of
 each test is what the checklist prints.
 
 Run one area with
-python3 scripts/run_checks.py tests/test_urgent.py:UrgentReplyChecks
+python3 scripts/run_checks.py tests/src/test_urgent.py:UrgentReplyChecks
 """
 
 import contextlib
@@ -15,10 +15,11 @@ import sys
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
 import agreed
 import front_desk

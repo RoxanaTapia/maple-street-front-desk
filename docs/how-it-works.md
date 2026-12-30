@@ -100,7 +100,7 @@ The command stays `scripts/answer_reply.py`. The kinds of reply live in `src/ans
 - `text.py` holds the shared helpers.
 - `write.py` chooses the reply.
 
-The automated tests are split the same way. One file covers each kind: `tests/test_answer_hours.py`, `tests/test_answer_prices.py`, `tests/test_answer_spoken.py`, `tests/test_answer_callback.py`, `tests/test_answer_fixed.py`, `tests/test_answer_instructions.py`, `tests/test_answer_stand_in.py`, `tests/test_answer_claude.py`, `tests/test_answer_notes.py`, `tests/test_answer_pages.py`, `tests/test_answer_text.py`, and `tests/test_answer_write.py`. Off-topic checks are in `tests/test_off_topic.py`.
+The automated tests are split the same way. One file covers each kind: `tests/src/answer_kinds/test_answer_hours.py`, `tests/src/answer_kinds/test_answer_prices.py`, `tests/src/answer_kinds/test_answer_spoken.py`, `tests/src/answer_kinds/test_answer_callback.py`, `tests/src/answer_kinds/test_answer_fixed.py`, `tests/src/answer_kinds/test_answer_instructions.py`, `tests/src/answer_kinds/test_answer_stand_in.py`, `tests/src/answer_kinds/test_answer_claude.py`, `tests/src/answer_kinds/test_answer_notes.py`, `tests/src/answer_kinds/test_answer_pages.py`, `tests/src/answer_kinds/test_answer_text.py`, and `tests/src/answer_kinds/test_answer_write.py`. Off-topic checks are in `tests/src/test_off_topic.py`.
 
 **What it does**
 
@@ -233,6 +233,8 @@ python3 scripts/run_checks.py
 ```
 
 Each automated test prints ok, and the run ends with OK. The same automated tests run on every pull request.
+
+The tests sit in folders that match the code. Front desk checks are in `tests/src/`. Each kind of reply has a file in `tests/src/answer_kinds/`. The chat page checks are in `tests/apps/demo/`.
 
 <details>
 <summary>Run one area</summary>

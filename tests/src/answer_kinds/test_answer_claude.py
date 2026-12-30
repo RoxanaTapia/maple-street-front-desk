@@ -1,7 +1,7 @@
 """Tests for the Claude call that writes an answer.
 
 Run this area with
-python3 scripts/run_checks.py tests/test_answer_claude.py.
+python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_claude.py.
 """
 
 import contextlib
@@ -15,18 +15,21 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[1]
-for _folder in (_ROOT / "tests", _ROOT / "scripts"):
+_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (_ROOT / "scripts", _ROOT / "apps" / "demo", _ROOT / "src"):
     _text = str(_folder)
     if _text not in sys.path:
         sys.path.insert(0, _text)
+_HELPERS = str(Path(__file__).resolve().parents[1])
+if _HELPERS not in sys.path:
+    sys.path.append(_HELPERS)
 
-import serve_sample_site
-from answer_support import (
+import sample_site
+from running_site import (
     AGREEMENTS,
     ROOT,
+    HideLiveKey,
     RunningSite,
-    _SavedEnv,
     docs,
 )
 
@@ -37,7 +40,7 @@ import read_pages
 
 class ClaudeAnswerChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
         self._post = answer_reply._post_message
         self._saved_log = answer_reply.FAILURE_LOG
@@ -49,7 +52,7 @@ class ClaudeAnswerChecks(unittest.TestCase):
         answer_reply.FAILURE_LOG = self._saved_log
         self._log_dir.cleanup()
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _pages(self):

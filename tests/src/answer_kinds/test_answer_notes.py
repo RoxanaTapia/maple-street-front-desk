@@ -1,7 +1,7 @@
 """Tests for the note written when a call fails.
 
 Run this area with
-python3 scripts/run_checks.py tests/test_answer_notes.py.
+python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_notes.py.
 """
 
 import io
@@ -15,17 +15,20 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[1]
-for _folder in (_ROOT / "tests", _ROOT / "scripts"):
+_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (_ROOT / "scripts", _ROOT / "apps" / "demo", _ROOT / "src"):
     _text = str(_folder)
     if _text not in sys.path:
         sys.path.insert(0, _text)
+_HELPERS = str(Path(__file__).resolve().parents[1])
+if _HELPERS not in sys.path:
+    sys.path.append(_HELPERS)
 
-import serve_sample_site
-from answer_support import (
+import sample_site
+from running_site import (
     ROOT,
+    HideLiveKey,
     RunningSite,
-    _SavedEnv,
 )
 
 import answer_reply
@@ -35,7 +38,7 @@ import urgent_reply
 
 class FailureNoteChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
         self._post = answer_reply._post_message
         self._saved_log = answer_reply.FAILURE_LOG
@@ -47,7 +50,7 @@ class FailureNoteChecks(unittest.TestCase):
         answer_reply.FAILURE_LOG = self._saved_log
         self._log_dir.cleanup()
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _block_network(self):

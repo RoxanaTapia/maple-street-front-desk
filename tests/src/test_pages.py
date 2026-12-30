@@ -11,8 +11,8 @@ The docstring of each test is what the CI checklist prints.
 
 Run the automated tests with python3 scripts/run_checks.py.
 Run one area, as the CI jobs do, with
-python3 scripts/run_checks.py tests/test_pages.py:PageListChecks
-or python3 scripts/run_checks.py tests/test_pages.py:QuestionCoverageChecks.
+python3 scripts/run_checks.py tests/src/test_pages.py:PageListChecks
+or python3 scripts/run_checks.py tests/src/test_pages.py:QuestionCoverageChecks.
 """
 
 import contextlib
@@ -25,12 +25,13 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
-import serve_sample_site
+import sample_site
 
 import agreed
 import read_pages
@@ -67,7 +68,7 @@ def fetch_page(url):
 
 class RunningSite:
     def __init__(self):
-        self.httpd = serve_sample_site.make_server("127.0.0.1", 0)
+        self.httpd = sample_site.make_server("127.0.0.1", 0)
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
@@ -95,18 +96,18 @@ class RunningSite:
 
 class PageListChecks(unittest.TestCase):
     def setUp(self):
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.site = RunningSite()
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
 
     def test_unreadable_page_stays_on_the_list(self):
         """A page that can't be fetched stays on the list as unreadable,
         with the reason, and with no title. The other pages are still read.
         """
-        serve_sample_site.pricing_live = False
+        sample_site.pricing_live = False
         pages = read_pages.read_pages(self.site.base)
         read = [page for page in pages if page["status"] == "read"]
         unread = [page for page in pages if page["status"] != "read"]
@@ -261,7 +262,7 @@ class PageListChecks(unittest.TestCase):
         self.assertNotIn("unreadable", text)
         self.assertEqual(
             read_pages.DEFAULT_SITE,
-            f"http://{serve_sample_site.DEFAULT_HOST}:{serve_sample_site.DEFAULT_PORT}",
+            f"http://{sample_site.DEFAULT_HOST}:{sample_site.DEFAULT_PORT}",
         )
         stdout = io.StringIO()
         with contextlib.redirect_stdout(stdout):
@@ -279,13 +280,13 @@ class PageListChecks(unittest.TestCase):
 
     def test_a_busy_port_prints_a_friendly_message(self):
         """When the port is already in use, you get a short message and the script stops."""
-        held = serve_sample_site.make_server("127.0.0.1", 0)
+        held = sample_site.make_server("127.0.0.1", 0)
         try:
             port = held.server_address[1]
             stdout = io.StringIO()
             stderr = io.StringIO()
             with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
-                code = serve_sample_site.main(["--port", str(port)])
+                code = sample_site.main(["--port", str(port)])
         finally:
             held.server_close()
         self.assertEqual(code, 1)

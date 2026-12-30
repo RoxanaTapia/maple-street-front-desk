@@ -7,7 +7,7 @@ on the next Berlin day. The docstring of each test is what the
 checklist prints.
 
 Run one area with
-python3 scripts/run_checks.py tests/test_chat_limit.py:ChatLimitChecks.
+python3 scripts/run_checks.py tests/src/test_chat_limit.py:ChatLimitChecks.
 """
 
 import contextlib
@@ -24,13 +24,14 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
 import demo_chat
-import serve_sample_site
+import sample_site
 
 import answer_reply
 import chat_limit
@@ -42,7 +43,7 @@ HOURS = "What are your hours?"
 SECRET = "test-key-for-the-daily-limit-check"
 
 
-class _SavedEnv:
+class SavedSettings:
     def __init__(self):
         self.values = {
             name: os.environ.pop(name, None)
@@ -66,8 +67,8 @@ class _SavedEnv:
 
 class RunningDemo:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.site = serve_sample_site.make_server(serve_sample_site.DEFAULT_HOST, 0)
+        sample_site.pricing_live = True
+        self.site = sample_site.make_server(sample_site.DEFAULT_HOST, 0)
         self.site_thread = threading.Thread(target=self.site.serve_forever, daemon=True)
         self.site_thread.start()
         site_host, site_port = self.site.server_address[:2]
@@ -125,7 +126,7 @@ class RunningDemo:
 
 class ChatLimitChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = SavedSettings()
         self._post = answer_reply._post_message
         chat_limit.clock = None
         chat_limit.reset()
@@ -139,7 +140,7 @@ class ChatLimitChecks(unittest.TestCase):
         demo = getattr(self, "demo", None)
         if demo is not None:
             demo.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _caps(self, daily, visitor):

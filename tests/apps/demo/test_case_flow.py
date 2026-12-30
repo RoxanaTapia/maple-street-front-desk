@@ -6,7 +6,7 @@ one that message should get. The docstring of each test is what the
 run prints.
 
 Run one area with
-python3 scripts/run_checks.py tests/test_case_flow.py:CaseFlowChecks.
+python3 scripts/run_checks.py tests/apps/demo/test_case_flow.py:CaseFlowChecks.
 """
 
 import json
@@ -20,12 +20,13 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[3]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
-import serve_sample_site
+import sample_site
 
 import answer_reply
 import front_desk
@@ -41,7 +42,7 @@ URGENT_TAG = "Urgent rule · no AI needed"
 PHONE = "030 0000 0000"
 
 
-class _SavedEnv:
+class SavedSettings:
     def __init__(self):
         self.values = {
             name: os.environ.pop(name, None)
@@ -58,8 +59,8 @@ class _SavedEnv:
 
 class RunningDemo:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.site = serve_sample_site.make_server(serve_sample_site.DEFAULT_HOST, 0)
+        sample_site.pricing_live = True
+        self.site = sample_site.make_server(sample_site.DEFAULT_HOST, 0)
         self.site_thread = threading.Thread(target=self.site.serve_forever, daemon=True)
         self.site_thread.start()
         site_host, site_port = self.site.server_address[:2]
@@ -123,12 +124,12 @@ class RunningDemo:
 
 class CaseFlowChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = SavedSettings()
         self.demo = RunningDemo()
 
     def tearDown(self):
         self.demo.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _traced(self, message):

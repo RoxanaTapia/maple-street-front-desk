@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 # One job per test area. Copy a job, set the plain-English name, and point
-# the command at a test file or a file and class (tests/test_pages.py:PageListChecks).
+# the command at a test file or a file and class (tests/src/test_pages.py:PageListChecks).
 
 jobs:
   project-setup:
@@ -56,7 +56,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_pages.py:PageListChecks
+        run: python3 scripts/run_checks.py tests/src/test_pages.py:PageListChecks
 
   answer-plan:
     name: Every test question has an answer plan
@@ -71,7 +71,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_pages.py:QuestionCoverageChecks
+        run: python3 scripts/run_checks.py tests/src/test_pages.py:QuestionCoverageChecks
 
   urgent-reply:
     name: Urgent messages get the fixed reply
@@ -86,7 +86,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_urgent.py:UrgentReplyChecks
+        run: python3 scripts/run_checks.py tests/src/test_urgent.py:UrgentReplyChecks
 
   prices:
     name: Prices come only from your pages
@@ -101,7 +101,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_prices.py:PriceChecks
+        run: python3 scripts/run_checks.py tests/src/test_prices.py:PriceChecks
 
   longer-price:
     name: A longer price isn't mistaken for a shorter one
@@ -116,7 +116,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_prices.py:LongerPriceChecks
+        run: python3 scripts/run_checks.py tests/src/test_prices.py:LongerPriceChecks
 
   service-price:
     name: A price belongs to the service asked about
@@ -131,7 +131,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_prices.py:ServicePriceChecks
+        run: python3 scripts/run_checks.py tests/src/test_prices.py:ServicePriceChecks
 
   answers:
     name: Answers come from your pages
@@ -146,7 +146,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_pages.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_pages.py
 
   claude-answer:
     name: Claude writes the answer
@@ -161,7 +161,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_claude.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_claude.py
 
   unreadable-page:
     name: A page that can't be read is noted for the owner
@@ -176,7 +176,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_unreadable_pages.py:UnreadablePageNoteChecks
+        run: python3 scripts/run_checks.py tests/src/test_unreadable_pages.py:UnreadablePageNoteChecks
 
   failed-call-note:
     name: A failed call is noted for the owner
@@ -191,7 +191,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_notes.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_notes.py
 
   outage-reply:
     name: A failed call gets the outage reply
@@ -206,7 +206,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_fixed.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_fixed.py
 
   saturday-booking:
     name: Hours and a Saturday booking
@@ -221,7 +221,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_hours.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_hours.py
 
   callback-reply:
     name: The callback reply
@@ -236,7 +236,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_callback.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_callback.py
 
   priced-service:
     name: A priced service is offered
@@ -251,7 +251,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_prices.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_prices.py
 
   run-through-replies:
     name: A delivery run-through reply is right
@@ -266,7 +266,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_run_through.py:RunThroughReplyChecks
+        run: python3 scripts/run_checks.py tests/src/test_run_through.py:RunThroughReplyChecks
 
   second-run-through:
     name: A second run-through reply is right
@@ -281,7 +281,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_run_through.py:SecondRunThroughChecks
+        run: python3 scripts/run_checks.py tests/src/test_run_through.py:SecondRunThroughChecks
 
   stand-in-answer:
     name: With no key the stand-in answers
@@ -296,7 +296,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_stand_in.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_stand_in.py
 
   plain-price:
     name: A misspelling and a plain price are answered
@@ -311,7 +311,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_spoken.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_spoken.py
 
   wrapped-question:
     name: A wrapped question and a fact-first reply
@@ -326,7 +326,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_text.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_text.py
 
   answer-instructions:
     name: The instructions include every page
@@ -341,7 +341,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_instructions.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_instructions.py
 
   answer-write:
     name: Checking a message prints the reply
@@ -356,7 +356,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_answer_write.py
+        run: python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_write.py
 
   off-topic-reply:
     name: Off-topic questions get the friendly reply
@@ -371,7 +371,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_off_topic.py:OffTopicReplyChecks
+        run: python3 scripts/run_checks.py tests/src/test_off_topic.py:OffTopicReplyChecks
 
   demo-chat:
     name: The demo chat gives the same replies
@@ -386,7 +386,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_demo.py:DemoChatChecks
+        run: python3 scripts/run_checks.py tests/apps/demo/test_demo.py:DemoChatChecks
 
   saturday-chips:
     name: Each Saturday night chip gets the right reply
@@ -401,7 +401,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_case_flow.py:CaseFlowChecks
+        run: python3 scripts/run_checks.py tests/apps/demo/test_case_flow.py:CaseFlowChecks
 
   calm-screen:
     name: The empty chat screen stays calm
@@ -416,7 +416,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_calm_screen.py:CalmScreenChecks
+        run: python3 scripts/run_checks.py tests/apps/demo/test_calm_screen.py:CalmScreenChecks
 
   daily-chat-limit:
     name: The daily chat limit holds
@@ -431,7 +431,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_chat_limit.py:ChatLimitChecks
+        run: python3 scripts/run_checks.py tests/src/test_chat_limit.py:ChatLimitChecks
 
   demo-icons:
     name: The four icons are served
@@ -446,7 +446,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_brand.py:IconChecks
+        run: python3 scripts/run_checks.py tests/apps/demo/test_brand.py:IconChecks
 
   demo-polish:
     name: The demo page layout and language toggle
@@ -461,7 +461,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_demo_polish.py:DemoPolishChecks
+        run: python3 scripts/run_checks.py tests/apps/demo/test_demo_polish.py:DemoPolishChecks
 
   demo-kit-copy:
     name: The demo kit copy matches
@@ -482,7 +482,7 @@ jobs:
           python-version-file: .python-version
 
       - name: Run automated tests
-        run: python3 scripts/run_checks.py tests/test_brand.py:DemoKitCopyChecks
+        run: python3 scripts/run_checks.py tests/apps/demo/test_brand.py:DemoKitCopyChecks
 
   python-style:
     name: Python style holds
