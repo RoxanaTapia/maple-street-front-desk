@@ -1,7 +1,7 @@
 """Tests that an answer names the page it came from.
 
 Run this area with
-python3 scripts/run_checks.py tests/test_answer_pages.py.
+python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_pages.py.
 """
 
 import re
@@ -10,17 +10,22 @@ import tempfile
 import unittest
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[1]
-for _folder in (_ROOT / "tests", _ROOT / "scripts"):
+_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    _ROOT / "scripts",
+    _ROOT / "apps" / "demo",
+    _ROOT / "src",
+    Path(__file__).resolve().parents[1],
+):
     _text = str(_folder)
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
-import serve_sample_site
-from answer_support import (
+import sample_site
+from running_site import (
     CLOCK,
+    HideLiveKey,
     RunningSite,
-    _SavedEnv,
     page_named,
     question_rows,
 )
@@ -34,12 +39,12 @@ import urgent_reply
 
 class AnswerChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _pages(self):
@@ -98,7 +103,7 @@ class AnswerChecks(unittest.TestCase):
 
 class FromPageChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
         self._post = answer_reply._post_message
         self._saved_log = answer_reply.FAILURE_LOG
@@ -110,7 +115,7 @@ class FromPageChecks(unittest.TestCase):
         answer_reply.FAILURE_LOG = self._saved_log
         self._log_dir.cleanup()
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _pages(self):
@@ -194,12 +199,12 @@ class FromPageChecks(unittest.TestCase):
 
 class SourceLineChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def test_no_reply_contains_its_source_line_twice(self):

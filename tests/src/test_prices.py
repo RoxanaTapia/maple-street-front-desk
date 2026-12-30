@@ -8,9 +8,9 @@ The callback reply is read from your agreements. The docstring of
 each test is what the checklist prints.
 
 Run one area with
-    python3 scripts/run_checks.py tests/test_prices.py:PriceChecks
-or python3 scripts/run_checks.py tests/test_prices.py:LongerPriceChecks
-or python3 scripts/run_checks.py tests/test_prices.py:ServicePriceChecks.
+    python3 scripts/run_checks.py tests/src/test_prices.py:PriceChecks
+or python3 scripts/run_checks.py tests/src/test_prices.py:LongerPriceChecks
+or python3 scripts/run_checks.py tests/src/test_prices.py:ServicePriceChecks.
 """
 
 import contextlib
@@ -22,12 +22,13 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
-import serve_sample_site
+import sample_site
 
 import agreed
 import answer_reply
@@ -42,8 +43,8 @@ question_rows = agreed.question_rows
 
 class RunningSite:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.httpd = serve_sample_site.make_server("127.0.0.1", 0)
+        sample_site.pricing_live = True
+        self.httpd = sample_site.make_server("127.0.0.1", 0)
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
@@ -72,7 +73,7 @@ class PriceChecks(unittest.TestCase):
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
 
     def _published(self):
         return price_reply.published_amounts(self.site.base)
@@ -209,7 +210,7 @@ class PriceChecks(unittest.TestCase):
                 page_text="No prices here.",
                 text="## When the pages don't say\n\nNo reply here.\n",
             )
-        serve_sample_site.pricing_live = False
+        sample_site.pricing_live = False
         still_there = price_reply.published_amounts(self.site.base)
         hidden = [amount for amount in published if amount not in still_there]
         self.assertGreaterEqual(len(hidden), 1)
@@ -291,7 +292,7 @@ class LongerPriceChecks(unittest.TestCase):
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
 
     def test_a_price_is_read_as_the_whole_amount(self):
         """A price is read as the whole amount."""
@@ -393,7 +394,7 @@ class ServicePriceChecks(unittest.TestCase):
 
     def tearDown(self):
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
 
     def _callback(self):
         return price_reply.callback_reply()

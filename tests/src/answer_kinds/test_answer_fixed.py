@@ -1,7 +1,7 @@
 """Tests for the fixed replies read from the agreements.
 
 Run this area with
-python3 scripts/run_checks.py tests/test_answer_fixed.py.
+python3 scripts/run_checks.py tests/src/answer_kinds/test_answer_fixed.py.
 """
 
 import io
@@ -15,20 +15,25 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[1]
-for _folder in (_ROOT / "tests", _ROOT / "scripts"):
+_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    _ROOT / "scripts",
+    _ROOT / "apps" / "demo",
+    _ROOT / "src",
+    Path(__file__).resolve().parents[1],
+):
     _text = str(_folder)
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
 import demo_chat
-import serve_sample_site
-from answer_support import (
+import sample_site
+from running_site import (
     AGREEMENTS,
     ROOT,
+    FrozenClock,
+    HideLiveKey,
     RunningSite,
-    _FrozenClock,
-    _SavedEnv,
 )
 
 import agreed
@@ -41,7 +46,7 @@ import urgent_reply
 
 class OutageReplyChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
         self._post = answer_reply._post_message
         self._saved_log = answer_reply.FAILURE_LOG
@@ -55,7 +60,7 @@ class OutageReplyChecks(unittest.TestCase):
         answer_reply.FAILURE_LOG = self._saved_log
         self._log_dir.cleanup()
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _pages(self):
@@ -199,7 +204,7 @@ class OutageReplyChecks(unittest.TestCase):
         and the note keeps the time and the kind of error.
         """
         self.assertEqual(self._saved_log, ROOT / "logs" / "error-notes.log")
-        answer_reply.datetime = _FrozenClock
+        answer_reply.datetime = FrozenClock
         missing = answer_reply.callback_reply()
         outage = answer_reply.outage_reply()
         key = "test-key"

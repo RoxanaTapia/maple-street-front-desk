@@ -5,7 +5,7 @@ The page runs each message through the front desk. The docstring of
 each test is what the checklist prints.
 
 Run one area with
-python3 scripts/run_checks.py tests/test_demo.py:DemoChatChecks.
+python3 scripts/run_checks.py tests/apps/demo/test_demo.py:DemoChatChecks.
 """
 
 import contextlib
@@ -22,13 +22,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[3]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
 import demo_chat
-import serve_sample_site
+import sample_site
 
 import answer_reply
 import front_desk
@@ -40,7 +41,7 @@ DEMO_LINE = (
 )
 
 
-class _SavedEnv:
+class SavedSettings:
     def __init__(self):
         self.values = {
             name: os.environ.pop(name, None)
@@ -57,8 +58,8 @@ class _SavedEnv:
 
 class RunningDemo:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.site = serve_sample_site.make_server(serve_sample_site.DEFAULT_HOST, 0)
+        sample_site.pricing_live = True
+        self.site = sample_site.make_server(sample_site.DEFAULT_HOST, 0)
         self.site_thread = threading.Thread(target=self.site.serve_forever, daemon=True)
         self.site_thread.start()
         site_host, site_port = self.site.server_address[:2]
@@ -121,14 +122,14 @@ class RunningDemo:
 
 class DemoChatChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = SavedSettings()
         self._post = answer_reply._post_message
         self.demo = RunningDemo()
 
     def tearDown(self):
         answer_reply._post_message = self._post
         self.demo.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _reply(self, message):

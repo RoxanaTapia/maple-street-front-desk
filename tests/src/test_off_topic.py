@@ -7,7 +7,7 @@ through the front desk and compares the reply. The docstring of each
 test is what the checklist prints.
 
 Run this area with
-python3 scripts/run_checks.py tests/test_off_topic.py:OffTopicReplyChecks.
+python3 scripts/run_checks.py tests/src/test_off_topic.py:OffTopicReplyChecks.
 """
 
 import json
@@ -20,13 +20,14 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+ROOT = Path(__file__).resolve().parents[2]
+for _folder in (ROOT / "scripts", ROOT / "apps" / "demo", ROOT / "src"):
+    _text = str(_folder)
+    if _text not in sys.path:
+        sys.path.insert(0, _text)
 
 import demo_chat
-import serve_sample_site
+import sample_site
 
 import answer_reply
 import front_desk
@@ -37,7 +38,7 @@ import urgent_reply
 OFF_TOPIC = "I can help with Maple Street Plumbing. What do you need help with?"
 
 
-class _SavedEnv:
+class HideLiveKey:
     def __init__(self):
         self.key = os.environ.pop("ANTHROPIC_API_KEY", None)
         self.model = os.environ.pop("CLAUDE_MODEL", None)
@@ -55,8 +56,8 @@ class _SavedEnv:
 
 class RunningSite:
     def __init__(self):
-        serve_sample_site.pricing_live = True
-        self.httpd = serve_sample_site.make_server("127.0.0.1", 0)
+        sample_site.pricing_live = True
+        self.httpd = sample_site.make_server("127.0.0.1", 0)
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
@@ -81,7 +82,7 @@ class RunningSite:
 
 class OffTopicReplyChecks(unittest.TestCase):
     def setUp(self):
-        self.env = _SavedEnv()
+        self.env = HideLiveKey()
         self.site = RunningSite()
         self._post = answer_reply._post_message
         self._saved_log = answer_reply.FAILURE_LOG
@@ -93,7 +94,7 @@ class OffTopicReplyChecks(unittest.TestCase):
         answer_reply.FAILURE_LOG = self._saved_log
         self._log_dir.cleanup()
         self.site.close()
-        serve_sample_site.pricing_live = True
+        sample_site.pricing_live = True
         self.env.restore()
 
     def _reply(self, message, **kwargs):

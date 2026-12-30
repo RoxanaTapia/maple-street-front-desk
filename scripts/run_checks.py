@@ -1,7 +1,7 @@
 """Run the automated tests from the project root.
 
 With no arguments, every automated test runs. Pass a test file, or a file and class
-such as tests/test_pages.py:PageListChecks, to run one area.
+such as tests/src/test_pages.py:PageListChecks, to run one area.
 """
 
 import importlib.util
