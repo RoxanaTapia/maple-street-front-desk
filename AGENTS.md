@@ -20,7 +20,7 @@ Public writing uses plain words, with no em dashes and no square brackets.
 
 | Group | Where | What it is |
 |---|---|---|
-| Public | [README.md](README.md) | What this project is |
+| Public | [README.md](README.md), [CHANGELOG.md](CHANGELOG.md) | What this project is, and what changed |
 | Public | [docs/behaviour.md](docs/behaviour.md) | What a visitor writes, and what they get back |
 | Public | [docs/agreements.md](docs/agreements.md) | The pages, the urgent words, and the test questions |
 | Public | [docs/how-it-works.md](docs/how-it-works.md) | How a message is handled, and how to try the sample site and the tests |

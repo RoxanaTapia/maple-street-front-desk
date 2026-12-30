@@ -43,19 +43,29 @@ This demo front desk is for Maple Street Plumbing, a fictional plumbing business
 ## 🗂️ Repo structure
 
 ```text
-apps/demo/site/            The six pages: home, services, pricing, hours, service area, contact
+.cursor/                   Rules, roles, and shortcuts
+.editorconfig              Editor settings
+.env.example               Setting names, with empty values
+.github/                   Issue form, pull request form, and automated tests
+.gitignore                 Files git leaves out
+.python-version            Python version
+AGENTS.md                  Project guide
 apps/demo/chat/            The chat page
-scripts/
-├── demo_chat.py           Serves the chat, and starts the pages with it
-├── front_desk.py          Urgent check, pages, answer, then the price check
-├── urgent_reply.py        Fixed reply for an urgent message
-├── read_pages.py          Reads the visible words on each page
-├── answer_reply.py        Chooses the reply
-├── price_reply.py         Checks every price against the pages
-├── chat_limit.py          Counts messages that reach hosted AI
-└── answer_kinds/          One file for each kind of reply
+apps/demo/site/            The six pages: home, services, pricing, hours, service area, contact
+CHANGELOG.md               What changed
+deploy/                    Start files for the chat and the sample pages
 docs/                      Behaviour, agreements, setup, and handover
+LICENSE                    License
+pyproject.toml             Style settings
+README.md                  This page
+scripts/                   Old start commands and the test runner
+src/                       Front desk, page reader, and the daily chat count
+src/answer_kinds/          One file for each kind of reply
 tests/                     Automated tests
+tests/apps/demo/           Chat page checks
+tests/src/                 Front desk checks
+tests/src/answer_kinds/    Checks for each kind of reply
+vendor/demo-kit/           Shared header, theme, icons, and fonts
 ```
 
 An urgent message, and a question that is clearly about something else, never call hosted AI. The price check is plain code too. Hosted AI writes an open question only when a key is set. Without a key, a stand-in answers the agreed test questions. That stand-in is not hosted AI.
@@ -82,10 +92,16 @@ cd maple-street-front-desk
 python3 scripts/demo_chat.py
 ```
 
-It prints `Demo chat at http://127.0.0.1:8080`. Open that address. The pages start with the chat, so there is nothing else to run. Stop it with Ctrl+C.
+It prints `Demo chat at http://127.0.0.1:8080`. Open that address. The pages start with the chat, so there is nothing else to run. Stop it with Ctrl+C. The same chat also starts with `python3 deploy/start.py`.
+
+Run the automated tests with:
+
+```bash
+python3 scripts/run_checks.py
+```
 
 Set `ANTHROPIC_API_KEY` when you want hosted AI. The settings are listed in [.env.example](.env.example). If port 8080 is already in use, set `DEMO_PORT` to another port.
 
 Daily limits for the public chat are in the [setup guide](docs/setup-guide.md).
 
-[How it works](docs/how-it-works.md) · [Setup guide](docs/setup-guide.md) · [Versions](docs/developer-guide.md#versions-it-was-tested-on) · [License](LICENSE)
+[How it works](docs/how-it-works.md) · [Setup guide](docs/setup-guide.md) · [Versions](docs/developer-guide.md#versions-it-was-tested-on) · [Changelog](CHANGELOG.md) · [License](LICENSE)
