@@ -17,9 +17,15 @@ if str(_SCRIPTS) not in sys.path:
 
 import answer_reply
 import chat_limit
-from chat_page import chat_page
-from files import content_type, static_file
-from reply import safe_reply, trace_fields
+
+if __package__:
+    from .chat_page import chat_page
+    from .files import content_type, static_file
+    from .reply import safe_reply, trace_fields
+else:
+    from chat_page import chat_page
+    from files import content_type, static_file
+    from reply import safe_reply, trace_fields
 
 _MAX_BODY = 8000
 

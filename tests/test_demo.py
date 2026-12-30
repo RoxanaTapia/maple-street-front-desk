@@ -27,11 +27,12 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-import answer_reply
 import demo_chat
+import serve_sample_site
+
+import answer_reply
 import front_desk
 import read_pages
-import serve_sample_site
 import urgent_reply
 
 DEMO_LINE = (

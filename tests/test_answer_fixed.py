@@ -21,22 +21,22 @@ for _folder in (_ROOT / "tests", _ROOT / "scripts"):
     if _text not in sys.path:
         sys.path.insert(0, _text)
 
-import agreed
-import answer_reply
 import demo_chat
-import front_desk
-import price_reply
-import read_pages
 import serve_sample_site
-import urgent_reply
 from answer_support import (
     AGREEMENTS,
     ROOT,
-    SCRIPTS,
     RunningSite,
     _FrozenClock,
     _SavedEnv,
 )
+
+import agreed
+import answer_reply
+import front_desk
+import price_reply
+import read_pages
+import urgent_reply
 
 
 class OutageReplyChecks(unittest.TestCase):
@@ -81,7 +81,7 @@ class OutageReplyChecks(unittest.TestCase):
         self.assertEqual(agreements.count(missing), 1)
         self.assertEqual(agreements.count(outage), 1)
         sources = [
-            SCRIPTS / name for name in ("answer_reply.py", "price_reply.py", "front_desk.py")
+            ROOT / "src" / name for name in ("answer_reply.py", "price_reply.py", "front_desk.py")
         ]
         sources.extend(sorted((ROOT / "apps" / "demo").glob("*.py")))
         for path in sources:

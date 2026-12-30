@@ -3,7 +3,6 @@
 import re
 
 import price_reply
-
 from answer_kinds.prices import (
     _correct_stated_price,
     _price_number,

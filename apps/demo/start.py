@@ -16,10 +16,11 @@ for path in (str(_SCRIPTS), str(_DEMO)):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-import chat_limit
 import sample_site
 from listen import DEFAULT_HOST, DEFAULT_PORT, HOST_ENV, PORT_ENV, listen_address
 from server import make_server
+
+import chat_limit
 
 USAGE = (
     "Usage: python3 scripts/demo_chat.py\n"

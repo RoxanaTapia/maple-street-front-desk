@@ -4,7 +4,6 @@ import re
 
 import price_reply
 import urgent_reply
-
 from answer_kinds.fixed import callback_reply
 from answer_kinds.prices import _priced_service_reply, _priced_snippet
 from answer_kinds.text import (

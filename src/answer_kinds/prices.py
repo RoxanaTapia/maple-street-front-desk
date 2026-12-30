@@ -3,7 +3,6 @@
 import re
 
 import price_reply
-
 from answer_kinds.pages import _with_source
 from answer_kinds.text import (
     _BARE_NUMBER,

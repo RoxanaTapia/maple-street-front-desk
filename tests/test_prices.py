@@ -27,12 +27,13 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import serve_sample_site
+
 import agreed
 import answer_reply
 import front_desk
 import price_reply
 import read_pages
-import serve_sample_site
 import urgent_reply
 
 AGREEMENTS = ROOT / "docs" / "agreements.md"
@@ -146,7 +147,7 @@ class PriceChecks(unittest.TestCase):
                 price_reply.checked_answer(answer, page_text=page),
                 answer,
             )
-        source = (SCRIPTS / "price_reply.py").read_text(encoding="utf-8")
+        source = (ROOT / "src" / "price_reply.py").read_text(encoding="utf-8")
         for amount in published:
             self.assertNotIn(amount, source)
 
@@ -155,7 +156,7 @@ class PriceChecks(unittest.TestCase):
         published = set(self._published())
         callback = self._callback()
         self.assertEqual(price_reply.find_amounts(callback), [])
-        source = (SCRIPTS / "price_reply.py").read_text(encoding="utf-8")
+        source = (ROOT / "src" / "price_reply.py").read_text(encoding="utf-8")
         behaviour = (ROOT / "docs" / "behaviour.md").read_text(encoding="utf-8")
         how = (ROOT / "docs" / "how-it-works.md").read_text(encoding="utf-8")
         self.assertNotIn(callback, source)

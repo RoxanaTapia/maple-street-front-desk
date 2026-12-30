@@ -28,12 +28,13 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import serve_sample_site
+
 import agreed
 import answer_reply
 import front_desk
 import price_reply
 import read_pages
-import serve_sample_site
 import urgent_reply
 
 ORIGINAL_QUESTIONS = [
@@ -132,7 +133,7 @@ class RunThroughReplyChecks(unittest.TestCase):
         self.assertIn("Urgent messages", handover)
         self.assertIn("Discounts", handover)
         for name in ("answer_reply.py", "price_reply.py", "front_desk.py"):
-            source = (SCRIPTS / name).read_text(encoding="utf-8")
+            source = (ROOT / "src" / name).read_text(encoding="utf-8")
             self.assertNotIn(agreed.discount_reply(), source, name)
             self.assertNotIn(agreed.unlisted_service_reply(), source, name)
 

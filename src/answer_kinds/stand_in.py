@@ -1,7 +1,6 @@
 """Answer the agreed test questions without calling an AI."""
 
 import agreed
-
 from answer_kinds.fixed import callback_reply
 from answer_kinds.hours import _hours_answer, _saturday_booking_reply, _saturday_hours_question
 from answer_kinds.pages import _source_page, _with_source

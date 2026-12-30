@@ -30,9 +30,10 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import serve_sample_site
+
 import agreed
 import read_pages
-import serve_sample_site
 
 BANNER = "Maple Street Plumbing is a fictional business."
 AGREED_NAMES = [
